@@ -1,55 +1,11 @@
 // Admin check: is every print file in the private R2 bucket, and can it be fetched?
 // Never returns keys. Usage: /api/r2-test?token=<ADMIN_TOKEN>[&action=list|check|link&id=p17]
 import { r2Configured, r2List, r2SignedUrl, printFileFor } from "../lib/r2.mjs";
+import { PRINTS } from "../lib/catalog.mjs";
 
-// Catalog id -> master file name (kept in sync with public/index.html)
-export const MASTERS = {
-  "p17": "L1012601-Edit.tif",
-  "p41": "2013_COT5990-rev1111FB.jpg",
-  "p52": "_COT5959-3-Edit.jpg",
-  "p53": "_COT6005-4-Edit.jpg",
-  "p54": "_COT6017-2-Edit.jpg",
-  "p42": "2014_BSC0884-rev11381410261-3FB.jpg",
-  "p43": "2015_BSC4708-rev1546FB-3.jpg",
-  "p18": "L1010723-Edit.jpg",
-  "p44": "L1010598-Edit-Edit-2-Edit-2.jpg",
-  "p45": "SIV01466.tif",
-  "p19": "_BSC4254-Edit-Edit copy 2.jpg",
-  "p12": "_SIV2400-Edit.jpg",
-  "p15": "_COT2817-Edit-Edit-2.jpg",
-  "p16": "_SIV7914-Edit-Edit-Edit.jpg",
-  "p46": "2017_BSC6093-rev1636.jpg",
-  "p47": "_BSC7246-Edit-2.jpg",
-  "p40": "_SIV4552-Edit2.jpg",
-  "p22": "SIV01693-Edit.jpg",
-  "p48": "L1000134-Edit-Edit.jpg",
-  "p23": "_SIV4835-2-Edit.jpg",
-  "p49": "L1010948-Edit-Edit.jpg",
-  "p39": "BSC03372-Enhanced-NR-Edit.jpg",
-  "p21": "_BSC9976-Edit-Edit-Edit.jpg",
-  "p24": "_BSC6931-Edit-Edit-Edit.tif",
-  "p50": "SIV00325-2-Edit_copy.tif",
-  "p26": "Q1010527-Edit-Edit-2.jpg",
-  "p28": "L1000021-Edit-Edit.jpg",
-  "p29": "L1010533.jpg",
-  "p30": "_BSC4958-Edit-2.tif",
-  "p31": "_BSC7943 copy-Edit-Edit.jpg",
-  "p32": "_BSC4180-Edit-Edit-2.tif",
-  "p37": "BSC01160-Edit-Edit-2.jpg",
-  "p34": "_BSC9896-Edit-Edit-Edit.jpg",
-  "p51": "bnweye.jpg",
-  "p35": "_BSC3693-Edit-2 copy.jpg",
-  "p01": "_SIV7877-Edit-Edit.jpg",
-  "p09": "L1060307-Enhanced-NR-Edit-Edit-Edit.jpg",
-  "p03": "BSC05391-Enhanced-NR-Edit-2.tif",
-  "p02": "DJI_0078-Enhanced-NR-Edit-3.tif",
-  "p07": "DJI_0297.jpg",
-  "p04": "L1020183-Edit-Edit-Edit.jpg",
-  "p05": "L1020663-2.jpg",
-  "p55": "L1000825-Edit.jpg",
-  "p56": "DSC_0745-Edit-Edit.jpg",
-  "p57": "Silk_Loom_Abstract_30x45_200ppi.jpg"
-};
+// Catalog id -> master file name.
+// Every print in the checkout catalog, so this list never goes stale.
+export const MASTERS = Object.fromEntries(Object.entries(PRINTS).map(([id, p]) => [id, p.master]));
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body, null, 2), {
