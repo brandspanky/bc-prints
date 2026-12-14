@@ -28,8 +28,6 @@ export const PRINTS = {"p17":{"title":"Tideline","master":"L1012601-Edit.tif","s
  "p28":{"title":"Daydream","master":"L1000021-Edit-Edit.jpg","sizes":["12x18","16x24","30x45"]},
  "p29":{"title":"Porch","master":"L1010533.jpg","sizes":["12x18","16x24","30x45"]},
  "p30":{"title":"Descent","master":"_BSC4958-Edit-2.tif","sizes":["12x18","16x24","24x36"]},
- "p31":{"title":"Passerby","master":"_BSC7943 copy-Edit-Edit.jpg","sizes":["12x18","16x24","24x36"]},
- "p32":{"title":"Antiquariat","master":"_BSC4180-Edit-Edit-2.tif","sizes":["12x18","16x24","24x36"]},
  "p37":{"title":"Poissonnerie","master":"BSC01160-Edit-Edit-2.jpg","sizes":["12x18","16x24","30x45"]},
  "p34":{"title":"Mother’s Day","master":"_BSC9896-Edit-Edit-Edit.jpg","sizes":["12x18","16x24","20x30"]},
  "p51":{"title":"Skin So Soft","master":"bnweye.jpg","sizes":["12x18","16x24","30x45"]},
@@ -43,7 +41,9 @@ export const PRINTS = {"p17":{"title":"Tideline","master":"L1012601-Edit.tif","s
  "p05":{"title":"Wake","master":"L1020663-2.jpg","sizes":["12x18","16x24","30x45"]},
  "p55":{"title":"Writing on the Wall","master":"L1000825-Edit.jpg","sizes":["12x18","16x24","30x45"]},
  "p56":{"title":"Threadlight","master":"DSC_0745-Edit-Edit.jpg","sizes":["12x18","16x24","30x45"]},
- "p57":{"title":"Warp","master":"Silk_Loom_Abstract_30x45_200ppi.jpg","sizes":["12x18","16x24","30x45"]}};
+ "p57":{"title":"Warp","master":"Silk_Loom_Abstract_30x45_200ppi.jpg","sizes":["12x18","16x24","30x45"]},
+ "p58":{"title":"Shuttle","master":"Shuttle1_45x30_300ppi.jpg","sizes":["12x18","16x24","30x45"]},
+ "p59":{"title":"Weft","master":"Silk_Loom_45inch.jpg","sizes":["12x18","16x24","30x45"]}};
 export const PRICES = {"paper":{"12x18":95,"16x24":245,"20x30":325,"24x36":475,"30x45":595,"18x24":245},"canvas":{"12x18":325,"16x24":395,"20x30":495,"24x36":725,"30x45":950,"18x24":450},"metal":{"12x18":295,"16x24":425,"20x30":595,"24x36":850,"30x45":1195,"18x24":475}};
 export const MATERIALS = {"paper":"Paper","canvas":"Canvas","metal":"Metal"};
 export const SIZE_LABELS = {"12x18":"12 × 18","16x24":"16 × 24","20x30":"20 × 30","24x36":"24 × 36","30x45":"30 × 45","18x24":"18 × 24"};
