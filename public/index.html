@@ -3,184 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bruce Cotton Prints</title>
+<title>Bruce Cotton · Fine Art Photography</title>
+<meta name="description" content="Fine art photography by Bruce Cotton. Abstract, coastal and travel work, printed to order on archival paper, canvas and aluminum.">
+<meta property="og:title" content="Bruce Cotton · Fine Art Photography">
+<meta property="og:description" content="I see things. Fine art photography, printed to order on paper, canvas and metal.">
+<meta property="og:image" content="https://cotton.gallery/img/full/p57.jpg">
+<meta property="og:url" content="https://cotton.gallery/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Layout idea: a quiet white gallery wall. One to three images per view, generous margins, the purchase panel sits beside the print like a wall label. */
+  /* Same quiet white gallery wall as the live site. Changes: darker greys, larger small type. */
   --wall: #ffffff;
   --ink: #1c1d1f;
-  --muted: #7b7e83;
-  --hairline: #e6e7e9;
+  --muted: #5f6368;      /* was #7b7e83: too pale for older eyes */
+  --soft: #44474c;       /* descriptions, nav */
+  --hairline: #e3e4e6;
   --mat: #f4f4f3;
   --accent: #2f4a5a;
   --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; background: var(--wall); color: var(--ink); }
-body { font-family: var(--body); font-weight: 300; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--body); font-weight: 300; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
 
 /* Header */
-header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 40px clamp(20px, 6vw, 88px) 0; }
-.mark { font-family: var(--display); font-size: 26px; letter-spacing: .01em; text-decoration: none; display: grid; gap: 2px; line-height: 1.1; }
-.tagline { font-family: var(--body); font-size: 11px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-nav { display: flex; gap: clamp(16px, 3vw, 36px); align-items: baseline; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-nav a { text-decoration: none; color: var(--muted); padding-bottom: 2px; border-bottom: 1px solid transparent; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 24px; padding: 36px clamp(20px, 6vw, 88px) 0; flex-wrap: wrap; }
+.mark { font-family: var(--display); font-size: 30px; letter-spacing: .01em; text-decoration: none; display: grid; gap: 3px; line-height: 1.1; }
+.tagline { font-family: var(--body); font-size: 12px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 10px clamp(16px, 3vw, 36px); align-items: baseline; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+nav a { text-decoration: none; color: var(--soft); padding-bottom: 2px; border-bottom: 1px solid transparent; }
 nav a:hover, nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
-.cart-btn { background: none; border: 0; cursor: pointer; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0; }
+.cart-btn { background: none; border: 0; cursor: pointer; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); padding: 0; }
 .cart-btn:hover { color: var(--ink); }
 .cart-btn span { color: var(--ink); }
 nav a, .cart-btn { white-space: nowrap; }
-@media (max-width: 480px) { nav { gap: 14px; } nav a, .cart-btn { letter-spacing: .06em; } }
+@media (max-width: 480px) { header { flex-direction: column; gap: 14px; } nav { gap: 10px 16px; font-size: 13px; } .cart-btn { font-size: 13px; } nav a, .cart-btn { letter-spacing: .05em; } }
 
-main { padding: clamp(48px, 9vw, 120px) clamp(20px, 6vw, 88px) 96px; }
+main { padding: clamp(32px, 5vw, 64px) clamp(20px, 6vw, 88px) 96px; }
 .view { display: none; }
 .view.active { display: block; }
-
-/* Photo frame (placeholders until real images are dropped in) */
 .photo { position: relative; background: var(--mat); overflow: hidden; display: block; width: 100%; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-/* Home: one image */
-.home { display: grid; justify-items: center; gap: 28px; }
-.home a.photo-link { width: 100%; max-width: 1040px; display: block; }
-.home.portrait a.photo-link { max-width: 560px; }
-.caption { text-align: center; }
-.caption h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0; text-wrap: balance; }
-.caption p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-.text-link { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
-
-/* Collection: three per view */
-.collection-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 56px; flex-wrap: wrap; }
-.collection-head h1 { font-family: var(--display); font-weight: 400; font-size: 40px; margin: 0; }
-.pager { display: flex; gap: 20px; align-items: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.pager button { background: none; border: 0; cursor: pointer; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 0; }
-.pager button:disabled { color: var(--hairline); cursor: default; }
-.pager-bottom { justify-content: flex-end; margin-top: 56px; }
-/* Justified row: every image shares one height, widths follow each photo's shape */
-.trio { display: flex; gap: clamp(28px, 4vw, 56px); align-items: start; }
-.trio a { text-decoration: none; display: grid; gap: 18px; min-width: 0; }
-.trio .photo { transition: opacity .3s ease; }
-.trio a:hover .photo { opacity: .88; }
-.trio h3 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0; }
-.trio p { margin: 0; font-size: 13px; color: var(--muted); }
-.trio .cap-desc { color: #4a4c50; margin: 2px 0 4px; }
-
-/* Print detail: one image + purchase panel */
-/* Portrait: image left, panel right. Landscape: image across the top, details and purchase below in two columns. */
-.detail { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: clamp(40px, 7vw, 112px); align-items: start; }
-.panel { position: sticky; top: 40px; display: grid; gap: 30px; }
-.intro, .purchase { display: grid; gap: 30px; align-content: start; }
-.detail.landscape { grid-template-columns: 1fr; gap: clamp(40px, 5vw, 72px); max-width: 1160px; margin: 0 auto; }
-.detail.landscape .panel { position: static; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: clamp(40px, 7vw, 112px); align-items: start; }
-.back { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
-.back:hover { color: var(--ink); }
-.panel h1 { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1.05; margin: 0 0 10px; text-wrap: balance; }
-.panel .desc { margin: 0; color: #4a4c50; max-width: 42ch; }
-/* Room scenes: two small thumbnails under the description */
-.rooms { margin-top: 26px; }
-.rooms-label { margin: 0 0 10px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.rooms-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 560px; }
-.rooms-row button { padding: 0; border: 0; background: var(--mat); cursor: zoom-in; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
-.rooms-row img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
-legend { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; padding: 0; }
-.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.opt { position: relative; }
-.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.opt label { display: grid; gap: 2px; text-align: center; padding: 12px 6px; border: 1px solid var(--hairline); cursor: pointer; font-size: 13px; transition: border-color .15s; }
-.opt label small { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-.opt input:checked + label { border-color: var(--ink); }
-.opt input:focus-visible + label { outline: 1px solid var(--accent); outline-offset: 3px; }
-.mat-note { font-size: 13px; color: var(--muted); margin: 4px 0 0; min-height: 3.2em; }
-.buy { display: grid; gap: 14px; border-top: 1px solid var(--hairline); padding-top: 26px; }
-.price { font-family: var(--display); font-size: 34px; font-variant-numeric: tabular-nums; }
-.price small { font-family: var(--body); font-size: 12px; color: var(--muted); margin-left: 8px; letter-spacing: .02em; }
-.primary { background: var(--ink); color: #fff; border: 0; padding: 16px 20px; cursor: pointer; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; transition: background .2s; }
-.primary:hover { background: var(--accent); }
-.primary:disabled { opacity: .5; cursor: default; }
-.fine { font-size: 12px; color: var(--muted); margin: 0; }
-.added { font-size: 13px; color: var(--accent); min-height: 1.4em; margin: 0; }
-
-/* About */
-.about { max-width: 62ch; margin: 0 auto; }
-.about h1 { font-family: var(--display); font-weight: 400; font-size: 40px; margin: 0 0 24px; }
-.about p { color: #4a4c50; }
-.about-photo { margin: 32px 0; }
-.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; max-width: 1240px; margin: 56px auto 0; }
-.pcol { display: grid; gap: clamp(20px, 3vw, 44px); }
-.pgrid figure { margin: 0; }
-@media (max-width: 700px) { .pgrid { grid-template-columns: 1fr; } }
-.pgrid img { display: block; width: 100%; height: auto; background: var(--mat); }
-.commission { display: grid; justify-items: center; gap: 14px; margin: 40px auto 0; text-align: center; }
-.about-photo img { display: block; width: 100%; height: auto; }
-
-/* Full-screen viewer */
-.viewer { position: fixed; inset: 0; z-index: 50; background: var(--wall); display: grid; place-items: center; touch-action: pan-y pinch-zoom; }
-.viewer[hidden] { display: none; }
-#vImg { max-width: calc(100vw - 48px); max-height: calc(100vh - 112px); max-height: calc(100dvh - 112px); width: auto; height: auto; object-fit: contain; user-select: none; -webkit-user-drag: none; }
-.v-btn { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: 0; cursor: pointer; font-family: var(--display); font-size: 44px; line-height: 1; color: var(--muted); padding: 24px 18px; }
-.v-btn:hover, .v-close:hover { color: var(--ink); }
-.v-prev { left: 4px; } .v-next { right: 4px; }
-.v-close { position: absolute; top: 20px; right: 24px; background: none; border: 0; cursor: pointer; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 8px; }
-.v-cap { position: absolute; bottom: 22px; left: 0; right: 0; margin: 0; text-align: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-@media (hover: none) { .v-btn { display: none; } }
-#detailPhoto img, .pgrid img { cursor: zoom-in; }
-
-/* Cart drawer */
-.scrim { position: fixed; inset: 0; background: rgba(28,29,31,.18); opacity: 0; pointer-events: none; transition: opacity .25s; }
-.drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(420px, 100%); background: var(--wall); border-left: 1px solid var(--hairline); transform: translateX(100%); transition: transform .3s ease; display: grid; grid-template-rows: auto 1fr auto; }
-body.cart-open .scrim { opacity: 1; pointer-events: auto; }
-body.cart-open .drawer { transform: none; }
-.drawer-head { display: flex; justify-content: space-between; align-items: baseline; padding: 32px 32px 20px; border-bottom: 1px solid var(--hairline); }
-.drawer-head h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0; }
-.close { background: none; border: 0; cursor: pointer; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.lines { overflow-y: auto; padding: 8px 32px; }
-.line { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--hairline); align-items: start; }
-.line .thumb { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
-.line h4 { font-family: var(--display); font-weight: 400; font-size: 19px; margin: 0; }
-.line p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-.line .amt { font-variant-numeric: tabular-nums; font-size: 14px; text-align: right; }
-.line .rm { background: none; border: 0; padding: 0; margin-top: 6px; font-size: 11px; color: var(--muted); cursor: pointer; text-decoration: underline; }
-.empty { color: var(--muted); padding: 32px 0; }
-.drawer-foot { padding: 24px 32px 32px; border-top: 1px solid var(--hairline); display: grid; gap: 14px; }
-.subtotal { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
-.demo-note { font-size: 12px; color: var(--accent); margin: 0; min-height: 1.4em; }
-
-footer { padding: 0 clamp(20px, 6vw, 88px) 48px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-@media (max-width: 820px) {
-  .detail, .detail.landscape .panel { grid-template-columns: 1fr; }
-  .panel { position: static; }
-  .detail.portrait-img .photo { max-width: 520px; margin: 0 auto; width: 100%; }
-}
-@media (max-width: 640px) {
-  .trio { flex-direction: column; max-width: 560px; margin: 0 auto; }
-  .trio a { width: 100%; }
-  #view-prints .pager { display: none; }
-}
-@media (max-width: 480px) {
-  header { flex-direction: column; gap: 14px; }
-  .options { grid-template-columns: 1fr 1fr 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-}
+.text-link { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.text-link.quiet { border-bottom-color: var(--hairline); color: var(--soft); }
+.fine { font-size: 13px; color: var(--muted); margin: 0; }
 </style>
 </head>
 <body>
 
 <header>
-  <a class="mark" href="#home">Bruce Cotton<span class="tagline">Photography</span></a>
+  <a class="mark" href="#home">Bruce Cotton<span class="tagline">Fine Art Photography</span></a>
   <nav aria-label="Main">
-    <a href="#home" data-nav="home">Home</a>
+    <a href="#selected" data-nav="selected">Selected</a>
     <a href="#prints" data-nav="prints">Prints</a>
     <a href="#portraits" data-nav="portraits">Portraits</a>
     <a href="#about" data-nav="about">About</a>
@@ -189,77 +73,193 @@ footer { padding: 0 clamp(20px, 6vw, 88px) 48px; font-size: 12px; color: var(--m
 </header>
 
 <main>
-  <!-- Home: one photograph -->
+  <!-- Home: the line, one signature photograph, two ways in -->
+  <style>
+  .home { display: grid; justify-items: center; gap: 22px; }
+  .lede { font-family: var(--display); font-style: italic; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.2; margin: 0; text-align: center; color: var(--soft); }
+  .home a.photo-link { width: 100%; max-width: min(1040px, calc(58vh * var(--r, 1.5))); display: block; }
+  .caption { text-align: center; }
+  .caption h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0; }
+  .caption p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .ways { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+  </style>
   <section class="view" id="view-home">
-    <div class="home" id="homeWrap">
-      <a class="photo-link" id="homeLink" href="#print-morcote"><div class="photo" id="homePhoto"></div></a>
+    <div class="home">
+      <p class="lede">I see things.</p>
+      <a class="photo-link" id="homeLink" href="#print-p57"><div class="photo" id="homePhoto"></div></a>
       <div class="caption">
         <h2 id="homeTitle"></h2>
         <p id="homePlace"></p>
       </div>
-      <a class="text-link" href="#prints">View all prints</a>
-    </div>
-  </section>
-
-  <!-- Prints: three per view -->
-  <section class="view" id="view-prints">
-    <div class="collection-head">
-      <h1>Prints</h1>
-      <div class="pager">
-        <button type="button" class="prev-page" id="prevPage">Previous</button>
-        <span class="page-label" id="pageLabel">1 of 2</span>
-        <button type="button" class="next-page" id="nextPage">Next</button>
+      <div class="ways">
+        <a class="text-link" href="#selected">Selected works</a>
+        <a class="text-link quiet" href="#prints">All prints</a>
       </div>
     </div>
-    <div class="trio" id="trio"></div>
-    <div class="pager pager-bottom">
-      <button type="button" class="prev-page">Previous</button>
-      <span class="page-label">1 of 2</span>
-      <button type="button" class="next-page">Next</button>
+  </section>
+
+  <!-- Selected works: an exhibition, no prices -->
+  <style>
+  .page-head { display: grid; gap: 8px; margin-bottom: clamp(36px, 5vw, 56px); max-width: 60ch; }
+  .page-head h1 { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1.05; margin: 0; }
+  .page-head p { margin: 0; color: var(--soft); }
+  .rows { display: grid; gap: clamp(44px, 6vw, 80px); }
+  .row { display: flex; gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .row.solo { max-width: 1040px; margin: 0 auto; width: 100%; }
+  .row a { text-decoration: none; display: grid; gap: 14px; }
+  .row .photo { transition: opacity .3s ease; }
+  .row a:hover .photo { opacity: .88; }
+  .row h3 { font-family: var(--display); font-weight: 400; font-size: 23px; margin: 0; line-height: 1.15; }
+  .row p { margin: 0; font-size: 14px; color: var(--muted); }
+  .row .cap-desc { color: var(--soft); }
+  @media (max-width: 640px) { .row { flex-direction: column; } .row a { width: 100%; } }
+  </style>
+  <section class="view" id="view-selected">
+    <div class="page-head">
+      <h1>Selected works</h1>
+      <p>Twelve photographs that say the most about how I see. The full collection is under <a href="#prints">Prints</a>.</p>
+    </div>
+    <div class="rows" id="selRows"></div>
+  </section>
+
+  <!-- Prints: collections, scroll instead of pages -->
+  <style>
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(36px, 5vw, 52px); }
+  .chips button { background: none; border: 1px solid var(--hairline); padding: 10px 16px; min-height: 44px; cursor: pointer; font-size: 14px; color: var(--soft); }
+  .chips button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+  .coll { display: grid; gap: clamp(32px, 4vw, 48px); margin-bottom: clamp(56px, 7vw, 88px); }
+  .coll-head h2 { font-family: var(--display); font-weight: 400; font-size: 32px; margin: 0; }
+  .coll-head p { margin: 2px 0 0; color: var(--soft); }
+  .designers { border-top: 1px solid var(--hairline); padding-top: 32px; max-width: 62ch; }
+  .designers h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0 0 6px; }
+  .designers p { margin: 0; color: var(--soft); }
+  </style>
+  <section class="view" id="view-prints">
+    <div class="page-head">
+      <h1>Prints</h1>
+      <p>Every photograph, printed to order on paper, canvas or metal.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Collections"></div>
+    <div id="colls"></div>
+    <div class="designers">
+      <h2>Interior designers and art consultants</h2>
+      <p>Custom sizes, coordinated sets and project inquiries are welcome. Write to me at <a href="mailto:bc@cotton.gallery?subject=Designer%20inquiry">bc@cotton.gallery</a>.</p>
     </div>
   </section>
 
-  <!-- Single print with purchase options -->
+  <!-- Single print -->
+  <style>
+  .dhead { display: grid; gap: 6px; margin-bottom: 28px; max-width: 1160px; margin-inline: auto; }
+  .back { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  .back:hover { color: var(--ink); }
+  .dhead h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 5vw, 48px); line-height: 1.05; margin: 6px 0 0; }
+  .dhead .from { margin: 0; color: var(--soft); font-size: 15px; }
+  .detail { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: clamp(40px, 7vw, 112px); align-items: start; max-width: 1160px; margin: 0 auto; }
+  .panel { position: sticky; top: 32px; display: grid; gap: 30px; }
+  .intro, .purchase { display: grid; gap: 26px; align-content: start; }
+  .detail.landscape { grid-template-columns: 1fr; gap: clamp(36px, 5vw, 64px); }
+  .detail.landscape .panel { position: static; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: clamp(40px, 7vw, 112px); align-items: start; }
+  .desc { margin: 0; color: var(--soft); max-width: 46ch; }
+  .rooms-label, legend { margin: 0 0 10px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 0; }
+  .rooms-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 560px; }
+  .rooms-row button { padding: 0; border: 0; background: var(--mat); cursor: zoom-in; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+  .rooms-row img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .scale svg { display: block; width: 100%; max-width: 420px; height: auto; }
+  .scale p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .opt { position: relative; }
+  .opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .opt label { display: grid; gap: 2px; text-align: center; padding: 12px 6px; min-height: 48px; align-content: center; border: 1px solid var(--hairline); cursor: pointer; font-size: 14px; }
+  .opt label small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .opt label em { font-style: normal; font-size: 11px; color: var(--accent); letter-spacing: .04em; }
+  .opt input:checked + label { border-color: var(--ink); }
+  .opt input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .mat-note { font-size: 14px; color: var(--soft); margin: 4px 0 0; min-height: 3.2em; }
+  .pick { font-size: 14px; color: var(--accent); margin: 0; }
+  .buy { display: grid; gap: 14px; border-top: 1px solid var(--hairline); padding-top: 24px; }
+  .price { font-family: var(--display); font-size: 36px; font-variant-numeric: tabular-nums; }
+  .price small { font-family: var(--body); font-size: 13px; color: var(--muted); margin-left: 8px; }
+  .primary { background: var(--ink); color: #fff; border: 0; padding: 16px 20px; min-height: 48px; cursor: pointer; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; transition: background .2s; }
+  .primary:hover { background: var(--accent); }
+  .primary:disabled { opacity: .5; cursor: default; }
+  .added { font-size: 14px; color: var(--accent); min-height: 1.4em; margin: 0; }
+  .after { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: baseline; font-size: 14px; }
+  .after button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; color: var(--soft); font-size: 14px; min-height: 32px; }
+  .after a { color: var(--soft); }
+  #viewBig { cursor: zoom-in; }
+  .buybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--wall); border-top: 1px solid var(--hairline); padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); display: none; align-items: center; justify-content: space-between; gap: 14px; }
+  .buybar.on { display: flex; }
+  .buybar .bp { font-family: var(--display); font-size: 24px; line-height: 1.1; }
+  .buybar .bp small { display: block; font-family: var(--body); font-size: 12px; color: var(--muted); }
+  @media (max-width: 820px) { .detail, .detail.landscape .panel { grid-template-columns: 1fr; } .panel { position: static; } .detail.portrait-img .photo { max-width: 520px; margin: 0 auto; width: 100%; } }
+  @media (min-width: 821px) { .buybar { display: none !important; } }
+  </style>
   <section class="view" id="view-print">
+    <div class="dhead">
+      <a class="back" id="backLink" href="#prints">Back to prints</a>
+      <h1 id="detailTitle"></h1>
+      <p class="from" id="detailFrom"></p>
+    </div>
     <div class="detail" id="detail">
       <div class="photo" id="detailPhoto"></div>
       <div class="panel">
         <div class="intro">
-          <a class="back" href="#prints">Back to prints</a>
-          <div>
-            <h1 id="detailTitle"></h1>
-            <p class="desc" id="detailDesc"></p>
-            <div class="rooms" id="rooms" hidden>
-              <p class="rooms-label" id="roomsLabel">In a room</p>
-              <div class="rooms-row" id="roomsRow"></div>
+          <p class="desc" id="detailDesc"></p>
+          <div class="rooms" id="rooms" hidden>
+            <p class="rooms-label" id="roomsLabel">In a room</p>
+            <div class="rooms-row" id="roomsRow"></div>
+          </div>
+          <div class="scale">
+            <p class="rooms-label">Size on a wall</p>
+            <svg id="scaleSvg" role="img" aria-label="The print drawn to scale above an 84-inch sofa"></svg>
+            <p id="scaleNote"></p>
+          </div>
+        </div>
+        <div class="purchase">
+          <fieldset>
+            <legend>Material</legend>
+            <div class="options" id="materialOpts"></div>
+            <p class="mat-note" id="matNote"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Size (inches)</legend>
+            <div class="options" id="sizeOpts"></div>
+          </fieldset>
+          <p class="pick" id="pickNote"></p>
+          <div class="buy" id="buyBox">
+            <div class="price" id="price"></div>
+            <button class="primary" type="button" id="addBtn">Add to cart</button>
+            <p class="added" id="addedMsg" aria-live="polite"></p>
+            <p class="fine" id="shipNote"></p>
+            <div class="after">
+              <button type="button" id="shareBtn">Share this print</button>
+              <span>Questions? <a id="askLink" href="mailto:bc@cotton.gallery">bc@cotton.gallery</a></span>
             </div>
           </div>
         </div>
-
-        <div class="purchase">
-        <fieldset>
-          <legend>Material</legend>
-          <div class="options" id="materialOpts"></div>
-          <p class="mat-note" id="matNote"></p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Size (inches)</legend>
-          <div class="options" id="sizeOpts"></div>
-        </fieldset>
-
-        <div class="buy">
-          <div class="price" id="price"></div>
-          <button class="primary" type="button" id="addBtn">Add to cart</button>
-          <p class="added" id="addedMsg" aria-live="polite"></p>
-          <p class="fine">Printed to order and shipped ready to hang. Allow 7 to 10 business days.</p>
-        </div>
-        </div>
       </div>
+    </div>
+    <div class="buybar" id="buyBar" aria-hidden="true">
+      <div class="bp" id="barPrice"></div>
+      <button class="primary" type="button" id="barAdd">Add to cart</button>
     </div>
   </section>
 
-  <!-- Portraits (commissions; not for sale as prints) -->
+  <!-- Portraits -->
+  <style>
+  .about { max-width: 62ch; margin: 0 auto; }
+  .about h1 { font-family: var(--display); font-weight: 400; font-size: 44px; margin: 0 0 22px; }
+  .about p { color: var(--soft); }
+  .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; max-width: 1240px; margin: 56px auto 0; }
+  .pcol { display: grid; gap: clamp(20px, 3vw, 44px); }
+  .pgrid figure { margin: 0; }
+  .pgrid img { display: block; width: 100%; height: auto; background: var(--mat); cursor: zoom-in; }
+  @media (max-width: 700px) { .pgrid { grid-template-columns: 1fr; } }
+  .commission { display: grid; justify-items: center; gap: 14px; margin: 40px auto 0; text-align: center; }
+  .about-photo { margin: 32px 0; }
+  .about-photo img { display: block; width: 100%; height: auto; }
+  </style>
   <section class="view" id="view-portraits">
     <div class="about">
       <h1>Portraits</h1>
@@ -283,26 +283,28 @@ footer { padding: 0 clamp(20px, 6vw, 88px) 48px; font-size: 12px; color: var(--m
       </div>
     </div>
     <div class="commission">
-      <a class="text-link" href="mailto:bc@blendedcotton.com?subject=Portrait%20inquiry">Commission a portrait</a>
-      <p class="fine">Portraits shown with permission. They are not available as prints.</p>
+      <a class="text-link" href="mailto:bc@cotton.gallery?subject=Portrait%20inquiry">Commission a portrait</a>
+      <p class="fine">bc@cotton.gallery · Portraits shown with permission. They are not available as prints.</p>
     </div>
   </section>
 
-  <!-- About -->
+  <!-- About: same words, seeing comes first -->
   <section class="view" id="view-about">
     <div class="about">
       <h1>About</h1>
-      <p>Honestly? The selling part isn’t really why I’m here. Though I suppose it validates the work somehow. And it helps keep the lights on.</p>
-      <p>I shoot because I love it. Simple as that.</p>
-      <p>Most of these images were made in places I’ve lived: five years in Switzerland, a year in India and trips back since, and the Carolina coast, where I live now.</p>
       <p>There are moments when I can see the finished image before I’ve even pressed the shutter — the light, the frame, the feeling. And then there are the happy accidents, the shots that break every rule and somehow work better because of it. Imperfection has a way of creating its own composition.</p>
+      <p>Most of these images were made in places I’ve lived: five years in Switzerland, a year in India and trips back since, and the Carolina coast, where I live now.</p>
+      <figure class="about-photo"><img src="img/5e00bc93-510d-4b98-9bf0-7e5994231af8.jpg" alt="Bruce Cotton in a turquoise sea, only his head above the water" width="1400" height="930"></figure>
+      <p>I shoot because I love it. Simple as that. Honestly? The selling part isn’t really why I’m here. Though I suppose it validates the work somehow. And it helps keep the lights on.</p>
       <p>So I hope you enjoy a few. And if you’re moved to purchase something, I trust my friend has designed the website to make it easy to happen.</p>
       <p>And I thank you.</p>
-      <figure class="about-photo"><img src="img/5e00bc93-510d-4b98-9bf0-7e5994231af8.jpg" alt="Bruce Cotton in a turquoise sea, only his head above the water" width="1400" height="930"></figure>
-      <p>Every print is made to order on archival paper, gallery-wrapped canvas, or aluminum, in up to three different sizes. Choose a photograph, choose how you want it to hang, and it ships ready for the wall.</p>
+      <p>Every print is made to order on archival paper, gallery-wrapped canvas, or aluminum, in up to three sizes. Canvas and metal arrive ready to hang; paper ships flat, ready for your frame.</p>
+      <div class="designers" style="margin-top:36px">
+        <h2>Interior designers and art consultants</h2>
+        <p>Custom sizes, coordinated sets and project inquiries are welcome. Write to me at <a href="mailto:bc@cotton.gallery?subject=Designer%20inquiry">bc@cotton.gallery</a>.</p>
+      </div>
     </div>
   </section>
-
   <!-- Thank you (after Stripe checkout) -->
   <section class="view" id="view-thanks">
     <div class="about">
@@ -314,9 +316,38 @@ footer { padding: 0 clamp(20px, 6vw, 88px) 48px; font-size: 12px; color: var(--m
   </section>
 </main>
 
+<style>
+footer { padding: 0 clamp(20px, 6vw, 88px) 48px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+.viewer { position: fixed; inset: 0; z-index: 50; background: var(--wall); display: grid; place-items: center; touch-action: pan-y pinch-zoom; }
+.viewer[hidden] { display: none; }
+#vImg { max-width: calc(100vw - 48px); max-height: calc(100dvh - 112px); width: auto; height: auto; object-fit: contain; user-select: none; }
+.v-btn { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: 0; cursor: pointer; font-family: var(--display); font-size: 44px; line-height: 1; color: var(--muted); padding: 24px 18px; }
+.v-prev { left: 4px; } .v-next { right: 4px; }
+.v-close { position: absolute; top: 20px; right: 24px; background: none; border: 0; cursor: pointer; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 8px; }
+.v-cap { position: absolute; bottom: 22px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+@media (hover: none) { .v-btn { display: none; } }
+.scrim { position: fixed; inset: 0; background: rgba(28,29,31,.18); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 60; }
+.drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(420px, 100%); background: var(--wall); border-left: 1px solid var(--hairline); transform: translateX(100%); transition: transform .3s ease; display: grid; grid-template-rows: auto 1fr auto; z-index: 61; }
+body.cart-open .scrim { opacity: 1; pointer-events: auto; }
+body.cart-open .drawer { transform: none; }
+.drawer-head { display: flex; justify-content: space-between; align-items: baseline; padding: 32px 32px 20px; border-bottom: 1px solid var(--hairline); }
+.drawer-head h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0; }
+.close { background: none; border: 0; cursor: pointer; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); min-height: 44px; }
+.lines { overflow-y: auto; padding: 8px 32px; }
+.line { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--hairline); align-items: start; }
+.line .thumb { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+.line h4 { font-family: var(--display); font-weight: 400; font-size: 20px; margin: 0; }
+.line p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.line .amt { font-variant-numeric: tabular-nums; font-size: 15px; text-align: right; }
+.line .rm { background: none; border: 0; padding: 0; margin-top: 6px; font-size: 13px; color: var(--muted); cursor: pointer; text-decoration: underline; }
+.empty { color: var(--muted); padding: 32px 0; }
+.drawer-foot { padding: 24px 32px 32px; border-top: 1px solid var(--hairline); display: grid; gap: 14px; }
+.subtotal { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.demo-note { font-size: 14px; color: var(--accent); margin: 0; min-height: 1.4em; }
+</style>
 <footer>
-  <span>&copy; 2026 Bruce Cotton Photography</span>
-  <span>Wilmington, North Carolina · <a href="/privacy.html">Privacy</a> · <a href="/returns.html">Returns</a> · <a href="https://www.instagram.com/cotton.photography/" target="_blank" rel="me noopener">Instagram</a></span>
+  <span>&copy; 2026 Bruce Cotton Photography · Wilmington, North Carolina</span>
+  <span><a href="mailto:bc@cotton.gallery">bc@cotton.gallery</a> · <a href="/privacy.html">Privacy</a> · <a href="/returns.html">Returns</a> · <a href="https://www.instagram.com/cotton.photography/" rel="me noopener">Instagram</a></span>
 </footer>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Full screen image" hidden>
@@ -327,7 +358,7 @@ footer { padding: 0 clamp(20px, 6vw, 88px) 48px; font-size: 12px; color: var(--m
   <p class="v-cap" id="vCap"></p>
 </div>
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true" inert>
   <div class="drawer-head">
     <h2>Cart</h2>
     <button class="close" type="button" id="closeCart">Close</button>
@@ -335,78 +366,79 @@ footer { padding: 0 clamp(20px, 6vw, 88px) 48px; font-size: 12px; color: var(--m
   <div class="lines" id="lines"></div>
   <div class="drawer-foot">
     <div class="subtotal"><span>Subtotal</span><span id="subtotal">$0</span></div>
-    <p class="fine">Free shipping. Any sales tax is added at checkout. <a href="/returns.html">Returns</a></p>
+    <p class="fine">Free shipping in the US. Any sales tax is added at checkout. <a href="/returns.html">Returns</a></p>
     <button class="primary" type="button" id="checkoutBtn">Check out</button>
     <p class="demo-note" id="demoNote" aria-live="polite"></p>
   </div>
 </aside>
 
 <script>
-// ---- Catalog (placeholder images: swap in real files at build time) ----
-// Catalog: title and description are placeholders until copy is written.
-// master = the full-resolution file in FINAL 40 that the lab prints from.
-// Listed in display order: coastal first. maxSizes limits a print to its
-// smallest sizes when the file can't hold detail at the larger ones.
+{
+// ---- Catalog (same as the live site) ----
 const RAW = [
-  { id: "p57", n: 57, title: "Warp", desc: "Silk loom abstract, India.", master: "Silk_Loom_Abstract_30x45_200ppi.jpg", w: 2400, h: 1600, px: 9000 },
-  { id: "p58", n: 58, title: "Shuttle", desc: "Silk loom abstract in red and green, India.", master: "Shuttle1_45x30_300ppi.jpg", w: 2400, h: 1600, px: 13500 },
-  { id: "p59", n: 59, title: "Weft", desc: "Silk loom abstract in blue and gold, India.", master: "Silk_Loom_45inch.jpg", w: 2400, h: 1594, px: 9000 },
-  { id: "p56", n: 56, title: "Threadlight", desc: "Silk loom in Tamil Nadu, India.", master: "DSC_0745-Edit-Edit.jpg", w: 2400, h: 1596, px: 6768 },
-  { id: "p17", n: 17, title: "Tideline", desc: "Beach break at Wrightsville Beach, NC.", master: "L1012601-Edit.tif", w: 2400, h: 1597, px: 9520 },
-  { id: "p41", n: 41, title: "Solitude", desc: "Lone fisher, early morning, Wrightsville Beach, NC.", master: "2013_COT5990-rev1111FB.jpg", w: 2400, h: 1597, px: 2800 },
-  { id: "p52", n: 52, title: "Fly Over", desc: "Pelicans doing a low flyby, Wrightsville Beach, NC.", master: "_COT5959-3-Edit.jpg", w: 2400, h: 1597, px: 15000, maxSizes: 2 },
-  { id: "p53", n: 53, title: "Gilded", desc: "Wave cresting at the shoreline, Wrightsville Beach, NC.", master: "_COT6005-4-Edit.jpg", w: 2400, h: 1597, px: 8450, maxSizes: 2 },
-  { id: "p54", n: 54, title: "Emerald", desc: "Beautiful wave break, Wrightsville Beach, NC.", master: "_COT6017-2-Edit.jpg", w: 2400, h: 1597, px: 9000, maxSizes: 2 },
-  { id: "p42", n: 42, title: "Spartina", desc: "Salt marsh between the beach and the mainland, Wrightsville Beach, NC.", master: "2014_BSC0884-rev11381410261-3FB.jpg", w: 2400, h: 1598, px: 2800 },
-  { id: "p43", n: 43, title: "Ebb", desc: "Sunset over Banks Channel, Wrightsville Beach, NC.", master: "2015_BSC4708-rev1546FB-3.jpg", w: 2400, h: 1602, px: 2800 },
-  { id: "p18", n: 18, title: "Roost", desc: "Pelicans on the pilings at dusk, Banks Channel, Wrightsville Beach, NC.", master: "L1010723-Edit.jpg", w: 2400, h: 1600, px: 5355 },
-  { id: "p44", n: 44, title: "Shallow Water", desc: "Shallow end of a sunbathed pool, Wrightsville Beach, NC.", master: "L1010598-Edit-Edit-2-Edit-2.jpg", w: 2400, h: 1623, px: 7267 },
-  { id: "p45", n: 45, title: "Mooring", desc: "Masts at mooring, Lake Geneva, Switzerland.", master: "SIV01466.tif", w: 1600, h: 2400, px: 9504 },
-  { id: "p19", n: 19, title: "Sticks", desc: "Sailboats, Lake Geneva near Lausanne, Switzerland.", master: "_BSC4254-Edit-Edit copy 2.jpg", w: 2400, h: 1600, px: 5905 },
-  { id: "p12", n: 12, title: "Duo Linger", desc: "Two chairs on the waterfront, near New Bern, NC.", master: "_SIV2400-Edit.jpg", w: 2400, h: 1600, px: 9504 },
-  { id: "p15", n: 15, title: "Tranquility", desc: "Student studying on a pier, Lake Geneva, Switzerland.", master: "_COT2817-Edit-Edit-2.jpg", w: 1597, h: 2400, px: 8000 },
-  { id: "p16", n: 16, title: "Morcote", desc: "Sunset, Morcote, Switzerland.", master: "_SIV7914-Edit-Edit-Edit.jpg", w: 2400, h: 1600, px: 8929 },
-  { id: "p46", n: 46, title: "Steam", desc: "Lovely steam rising from a soup bowl with a stack of crackers.", master: "2017_BSC6093-rev1636.jpg", w: 1602, h: 2400, px: 4650 },
-  { id: "p47", n: 47, title: "Topple", desc: "Mother-in-law’s tongue, potted and on the porch.", master: "_BSC7246-Edit-2.jpg", w: 2400, h: 1600, px: 5518 },
-  { id: "p40", n: 40, title: "About Face", desc: "Sunflowers from the wrong direction.", master: "_SIV4552-Edit2.jpg", w: 2400, h: 1600, px: 9009 },
-  { id: "p22", n: 22, title: "Dahlia", desc: "Macro shot of the fantastic geometry of a dahlia.", master: "SIV01693-Edit.jpg", w: 2400, h: 1600, px: 8488 },
-  { id: "p48", n: 48, title: "Curve", desc: "Waves of fabric.", master: "L1000134-Edit-Edit.jpg", w: 2400, h: 1602, px: 7288 },
-  { id: "p23", n: 23, title: "Ember", desc: "Red dahlia, macro.", master: "_SIV4835-2-Edit.jpg", w: 2400, h: 1600, px: 9504 },
-  { id: "p49", n: 49, title: "Tulips", desc: "A burst of tulips showing off the geometry of flowers.", master: "L1010948-Edit-Edit.jpg", w: 2400, h: 1601, px: 8079 },
-  { id: "p39", n: 39, title: "Still", desc: "Dry arrangement.", master: "BSC03372-Enhanced-NR-Edit.jpg", w: 2400, h: 1600, px: 9148 },
-  { id: "p21", n: 21, title: "Plumage", desc: "Close-up of peacock plumage.", master: "_BSC9976-Edit-Edit-Edit.jpg", w: 2400, h: 1602, px: 8334 },
-  { id: "p24", n: 24, title: "Lily", desc: "Lily pond at twilight.", master: "_BSC6931-Edit-Edit-Edit.tif", w: 2400, h: 1602, px: 5600 },
-  { id: "p50", n: 50, title: "Lichen", desc: "Lichen in a Swiss Wald (forest).", master: "SIV00325-2-Edit_copy.tif", w: 2400, h: 1600, px: 6653 },
-  { id: "p26", n: 26, title: "Canopy", desc: "Overhead in a Zurich alley, Switzerland.", master: "Q1010527-Edit-Edit-2.jpg", w: 2400, h: 1602, px: 7274 },
-  { id: "p28", n: 28, title: "Daydream", desc: "My coffee table reflecting the sky, and a morning lungo, Zurich, Switzerland.", master: "L1000021-Edit-Edit.jpg", w: 2400, h: 1602, px: 8368 },
-  { id: "p29", n: 29, title: "Porch", desc: "Rocking chairs in black and white, Wrightsville Beach, NC.", master: "L1010533.jpg", w: 1602, h: 2400, px: 7315 },
-  { id: "p30", n: 30, title: "Descent", desc: "Geometric stairwell, Ticino, Switzerland.", master: "_BSC4958-Edit-2.tif", w: 1600, h: 2400, px: 6000 },
-  { id: "p37", n: 37, title: "Poissonnerie", desc: "Home shutters, small village in France near the Swiss border.", master: "BSC01160-Edit-Edit-2.jpg", w: 1600, h: 2400, px: 9508 },
-  { id: "p34", n: 34, title: "Mother’s Day", desc: "Baby orangutan holding on to Mother.", master: "_BSC9896-Edit-Edit-Edit.jpg", w: 2400, h: 1602, px: 4633 },
-  { id: "p51", n: 51, title: "Skin So Soft", desc: "Tight shot of a rhino in sunlight and shadow.", master: "bnweye.jpg", w: 2400, h: 1602, px: 6866 },
-  { id: "p35", n: 35, title: "Ascent", desc: "Hot air balloon festival near Raleigh, NC.", master: "_BSC3693-Edit-2 copy.jpg", w: 2400, h: 1602, px: 6016 },
-  { id: "p01", n: 1, title: "Morcote at Night", desc: "Night shot of the waterfront, Morcote, Switzerland.", master: "_SIV7877-Edit-Edit.jpg", w: 2400, h: 1600, px: 7795 },
-  { id: "p09", n: 9, title: "Zermatt Blanket", desc: "View of the peaceful, snow-covered pedestrian village of Zermatt, Switzerland.", master: "L1060307-Enhanced-NR-Edit-Edit-Edit.jpg", w: 2400, h: 1626, px: 6200 },
-  { id: "p03", n: 3, title: "Red Line", desc: "A less-known alternative to the Bernina Express, Switzerland.", master: "BSC05391-Enhanced-NR-Edit-2.tif", w: 2400, h: 1600, px: 9300 },
-  { id: "p02", n: 2, title: "Lavaux", desc: "Drone shot of the vineyards along the shore of Lake Geneva, western Switzerland.", master: "DJI_0078-Enhanced-NR-Edit-3.tif", w: 2400, h: 1800, px: 3938 },
-  { id: "p07", n: 7, title: "Switchback", desc: "Drone shot of the snow-covered road just outside Gstaad, Switzerland.", master: "DJI_0297.jpg", w: 2400, h: 1797, px: 5272 },
-  { id: "p04", n: 4, title: "Reveal", desc: "One of the most beautiful spots in Europe: looking across Lake Lugano toward Italy, near Morcote, Switzerland.", master: "L1020183-Edit-Edit-Edit.jpg", w: 2400, h: 1602, px: 8368 },
-  { id: "p05", n: 5, title: "Wake", desc: "Lake Lugano morning, Switzerland.", master: "L1020663-2.jpg", w: 2400, h: 1601, px: 8277 },
-  { id: "p55", n: 55, title: "Writing on the Wall", desc: "Typewriters strangely posted on the wall in a shop in Switzerland.", master: "L1000825-Edit.jpg", w: 2400, h: 1602, px: 6767 }
+  { id: "p57", title: "Warp", desc: "Silk loom abstract, India.", w: 2400, h: 1600, px: 9000 },
+  { id: "p58", title: "Shuttle", desc: "Silk loom abstract in red and green, India.", w: 2400, h: 1600, px: 13500 },
+  { id: "p59", title: "Weft", desc: "Silk loom abstract in blue and gold, India.", w: 2400, h: 1594, px: 9000 },
+  { id: "p56", title: "Threadlight", desc: "Silk loom in Tamil Nadu, India.", w: 2400, h: 1596, px: 6768 },
+  { id: "p17", title: "Tideline", desc: "Beach break at Wrightsville Beach, NC.", w: 2400, h: 1597, px: 9520 },
+  { id: "p41", title: "Solitude", desc: "Lone fisher, early morning, Wrightsville Beach, NC.", w: 2400, h: 1597, px: 2800 },
+  { id: "p52", title: "Fly Over", desc: "Pelicans doing a low flyby, Wrightsville Beach, NC.", w: 2400, h: 1597, px: 15000, maxSizes: 2 },
+  { id: "p53", title: "Gilded", desc: "Wave cresting at the shoreline, Wrightsville Beach, NC.", w: 2400, h: 1597, px: 8450, maxSizes: 2 },
+  { id: "p54", title: "Emerald", desc: "Beautiful wave break, Wrightsville Beach, NC.", w: 2400, h: 1597, px: 9000, maxSizes: 2 },
+  { id: "p42", title: "Spartina", desc: "Salt marsh between the beach and the mainland, Wrightsville Beach, NC.", w: 2400, h: 1598, px: 2800 },
+  { id: "p43", title: "Ebb", desc: "Sunset over Banks Channel, Wrightsville Beach, NC.", w: 2400, h: 1602, px: 2800 },
+  { id: "p18", title: "Roost", desc: "Pelicans on the pilings at dusk, Banks Channel, Wrightsville Beach, NC.", w: 2400, h: 1600, px: 5355 },
+  { id: "p44", title: "Shallow Water", desc: "Shallow end of a sunbathed pool, Wrightsville Beach, NC.", w: 2400, h: 1623, px: 7267 },
+  { id: "p45", title: "Mooring", desc: "Masts at mooring, Lake Geneva, Switzerland.", w: 1600, h: 2400, px: 9504 },
+  { id: "p19", title: "Sticks", desc: "Sailboats, Lake Geneva near Lausanne, Switzerland.", w: 2400, h: 1600, px: 5905 },
+  { id: "p12", title: "Duo Linger", desc: "Two chairs on the waterfront, near New Bern, NC.", w: 2400, h: 1600, px: 9504 },
+  { id: "p15", title: "Tranquility", desc: "Student studying on a pier, Lake Geneva, Switzerland.", w: 1597, h: 2400, px: 8000 },
+  { id: "p16", title: "Morcote", desc: "Sunset, Morcote, Switzerland.", w: 2400, h: 1600, px: 8929 },
+  { id: "p46", title: "Steam", desc: "Lovely steam rising from a soup bowl with a stack of crackers.", w: 1602, h: 2400, px: 4650 },
+  { id: "p47", title: "Topple", desc: "Mother-in-law’s tongue, potted and on the porch.", w: 2400, h: 1600, px: 5518 },
+  { id: "p40", title: "About Face", desc: "Sunflowers from the wrong direction.", w: 2400, h: 1600, px: 9009 },
+  { id: "p22", title: "Dahlia", desc: "Macro shot of the fantastic geometry of a dahlia.", w: 2400, h: 1600, px: 8488 },
+  { id: "p48", title: "Curve", desc: "Waves of fabric.", w: 2400, h: 1602, px: 7288 },
+  { id: "p23", title: "Ember", desc: "Red dahlia, macro.", w: 2400, h: 1600, px: 9504 },
+  { id: "p49", title: "Tulips", desc: "A burst of tulips showing off the geometry of flowers.", w: 2400, h: 1601, px: 8079 },
+  { id: "p39", title: "Still", desc: "Dry arrangement.", w: 2400, h: 1600, px: 9148 },
+  { id: "p21", title: "Plumage", desc: "Close-up of peacock plumage.", w: 2400, h: 1602, px: 8334 },
+  { id: "p24", title: "Lily", desc: "Lily pond at twilight.", w: 2400, h: 1602, px: 5600 },
+  { id: "p50", title: "Lichen", desc: "Lichen in a Swiss Wald (forest).", w: 2400, h: 1600, px: 6653 },
+  { id: "p26", title: "Canopy", desc: "Overhead in a Zurich alley, Switzerland.", w: 2400, h: 1602, px: 7274 },
+  { id: "p28", title: "Daydream", desc: "My coffee table reflecting the sky, and a morning lungo, Zurich, Switzerland.", w: 2400, h: 1602, px: 8368 },
+  { id: "p29", title: "Porch", desc: "Rocking chairs in black and white, Wrightsville Beach, NC.", w: 1602, h: 2400, px: 7315 },
+  { id: "p30", title: "Descent", desc: "Geometric stairwell, Ticino, Switzerland.", w: 1600, h: 2400, px: 6000 },
+  { id: "p37", title: "Poissonnerie", desc: "Home shutters, small village in France near the Swiss border.", w: 1600, h: 2400, px: 9508 },
+  { id: "p34", title: "Mother’s Day", desc: "Baby orangutan holding on to Mother.", w: 2400, h: 1602, px: 4633 },
+  { id: "p51", title: "Skin So Soft", desc: "Tight shot of a rhino in sunlight and shadow.", w: 2400, h: 1602, px: 6866 },
+  { id: "p35", title: "Ascent", desc: "Hot air balloon festival near Raleigh, NC.", w: 2400, h: 1602, px: 6016 },
+  { id: "p01", title: "Morcote at Night", desc: "Night shot of the waterfront, Morcote, Switzerland.", w: 2400, h: 1600, px: 7795 },
+  { id: "p09", title: "Zermatt Blanket", desc: "View of the peaceful, snow-covered pedestrian village of Zermatt, Switzerland.", w: 2400, h: 1626, px: 6200 },
+  { id: "p03", title: "Red Line", desc: "A less-known alternative to the Bernina Express, Switzerland.", w: 2400, h: 1600, px: 9300 },
+  { id: "p02", title: "Lavaux", desc: "Drone shot of the vineyards along the shore of Lake Geneva, western Switzerland.", w: 2400, h: 1800, px: 3938 },
+  { id: "p07", title: "Switchback", desc: "Drone shot of the snow-covered road just outside Gstaad, Switzerland.", w: 2400, h: 1797, px: 5272 },
+  { id: "p04", title: "Reveal", desc: "One of the most beautiful spots in Europe: looking across Lake Lugano toward Italy, near Morcote, Switzerland.", w: 2400, h: 1602, px: 8368 },
+  { id: "p05", title: "Wake", desc: "Lake Lugano morning, Switzerland.", w: 2400, h: 1601, px: 8277 },
+  { id: "p55", title: "Writing on the Wall", desc: "Typewriters strangely posted on the wall in a shop in Switzerland.", w: 2400, h: 1602, px: 6767 }
 ];
-const PRINTS = RAW.map(p => ({
-  ...p,
-  title: p.title || "Untitled " + String(p.n).padStart(2, "0"),
-  place: "",
-  desc: p.desc || "Description to come.",
-  orient: p.w >= p.h ? "landscape" : "portrait"
-}));
+const PRINTS = RAW.map(p => ({ ...p, orient: p.w >= p.h ? "landscape" : "portrait" }));
+const byId = (id) => PRINTS.find(p => p.id === id);
 const ratio = (p) => p.w / p.h;
-const FEATURED = "p17";
 
-// 2:3 sizes print the full Leica frame with no cropping (short side × long side)
-// Full 2:3 size ladder. Each print shows the two smallest sizes plus the
-// largest one its file can hold (see sizesFor below).
+// ---- Collections, in the order they are shown ----
+const COLLS = [
+  { id: "silk", name: "Silk", line: "Color and rhythm found in the silk looms of India.", ids: ["p57","p58","p59","p56"] },
+  { id: "coast", name: "Coast", line: "Water, light and the Carolina shore.", ids: ["p17","p53","p54","p52","p18","p43","p42","p44"] },
+  { id: "quiet", name: "Quiet", line: "Stillness, space and small moments.", ids: ["p41","p12","p15","p46","p39","p24","p34"] },
+  { id: "form", name: "Form", line: "Familiar things, seen differently.", ids: ["p28","p29","p40","p51","p48","p22","p23","p49","p21","p50","p26","p30","p37","p47","p55"] },
+  { id: "places", name: "Places", line: "Switzerland and beyond.", ids: ["p07","p04","p05","p16","p01","p09","p03","p02","p45","p19","p35"] }
+];
+// ---- New: selected works, laid out row by row ----
+const SELECTED = [["p57"], ["p28","p29"], ["p41","p51","p46"], ["p40"], ["p12","p07"], ["p34","p59","p17"]];
+// ---- New: home image, one of four per visit ----
+const HERO = ["p57","p28","p40","p17"];
+
 const SIZES = [
   { id: "12x18", label: "12 × 18", long: 18 },
   { id: "16x24", label: "16 × 24", long: 24 },
@@ -417,148 +449,161 @@ const SIZES = [
 const MATERIALS = [
   { id: "paper", label: "Paper", note: "Museum-grade cotton rag paper with a soft matte surface. Ships flat, ready for your frame." },
   { id: "canvas", label: "Canvas", note: "Gallery-wrapped on a 1.5 inch frame with black edges, so the whole image stays on the front. A matte protective coating guards against scuffs and fading. Arrives ready to hang." },
-  { id: "metal", label: "Metal", note: "Printed on aluminum with a semi-gloss finish that keeps reflections low. Float-mounted to sit off the wall." }
+  { id: "metal", label: "Metal", note: "Printed on aluminum with a semi-gloss finish that keeps reflections low. Float-mounted to sit off the wall. Arrives ready to hang." }
 ];
-// Placeholder retail prices in USD: set real prices against lab cost
 const PRICES = {
-  paper:  { "12x18": 95,  "16x24": 245, "20x30": 325, "24x36": 475, "30x45": 595 },
-  canvas: { "12x18": 325, "16x24": 395, "20x30": 495, "24x36": 725, "30x45": 950 },
-  metal:  { "12x18": 295, "16x24": 425, "20x30": 595, "24x36": 850, "30x45": 1195 }
+  paper:  { "12x18": 95,  "16x24": 245, "20x30": 325, "24x36": 475, "30x45": 595, "18x24": 245 },
+  canvas: { "12x18": 325, "16x24": 395, "20x30": 495, "24x36": 725, "30x45": 950, "18x24": 450 },
+  metal:  { "12x18": 295, "16x24": 425, "20x30": 595, "24x36": 850, "30x45": 1195, "18x24": 475 }
 };
-
-// ---- Print formats (size templates) ----
-// Each format is a set of sizes that match a photo's shape. A print's format is
-// chosen automatically from its pixel dimensions, so new photos need no setup.
-// To support another shape, add one entry here with its sizes and prices.
 const FORMATS = {
-  "2:3": { ratio: 3 / 2, sizes: SIZES },              // Leica and most cameras
-  "4:3": { ratio: 4 / 3, sizes: [                     // DJI drone frame
-      { id: "18x24", label: "18 × 24", long: 24 }
-    ],
-    // Placeholder retail prices in USD
-    prices: {
-      paper:  { "18x24": 245 },
-      canvas: { "18x24": 450 },
-      metal:  { "18x24": 475 }
-    }
-  }
+  "2:3": { ratio: 3 / 2, sizes: SIZES },
+  "4:3": { ratio: 4 / 3, sizes: [{ id: "18x24", label: "18 × 24", long: 24 }] }
 };
-Object.values(FORMATS).forEach(f => f.prices &&
-  Object.keys(f.prices).forEach(m => Object.assign(PRICES[m], f.prices[m])));
 const ALL_SIZES = Object.values(FORMATS).flatMap(f => f.sizes);
 function formatOf(p) {
   const r = Math.max(p.w, p.h) / Math.min(p.w, p.h);
-  return Object.keys(FORMATS).reduce((best, k) =>
-    Math.abs(FORMATS[k].ratio - r) < Math.abs(FORMATS[best].ratio - r) ? k : best, "2:3");
+  return Object.keys(FORMATS).reduce((best, k) => Math.abs(FORMATS[k].ratio - r) < Math.abs(FORMATS[best].ratio - r) ? k : best, "2:3");
 }
-// A size is offered only if the file holds at least MIN_PPI at that size,
-// measured on the native pixels of the print master (px = its long side).
 const MIN_PPI = 145;
 function sizesFor(p) {
-  const ladder = FORMATS[formatOf(p)].sizes;
-  const fits = ladder.filter(s => !p.px || p.px / s.long >= MIN_PPI);
+  const fits = FORMATS[formatOf(p)].sizes.filter(s => !p.px || p.px / s.long >= MIN_PPI);
   const offer = fits.slice(0, 2);
-  if (fits.length > 2) offer.push(fits[fits.length - 1]);   // largest it can hold
+  if (fits.length > 2) offer.push(fits[fits.length - 1]);
   return offer.slice(0, p.maxSizes || 3);
+}
+// ---- New: Bruce's pick. Rule for now: the largest size, metal if 36 inches or more, else canvas. Override per print in PICKS. ----
+const PICKS = {};
+function pickFor(p) {
+  if (PICKS[p.id]) return PICKS[p.id];
+  const big = sizesFor(p).slice(-1)[0];
+  return { material: big.long >= 36 ? "metal" : "canvas", size: big.id };
 }
 
 const $ = (s) => document.querySelector(s);
 const money = (n) => "$" + n.toLocaleString("en-US");
+const fromPrice = (p) => Math.min(...sizesFor(p).map(s => PRICES.paper[s.id]));
 
-// ---- Photo renderer ----
 function paint(el, print, large) {
   el.style.aspectRatio = `${print.w} / ${print.h}`;
   el.innerHTML = "";
   const img = document.createElement("img");
-  img.src = `img/${large ? "full" : "sm"}/${print.id}.jpg`;
+  img.src = `img/sm/${print.id}.jpg`;
+  if (large) {
+    // Phones get the 1100-pixel file, larger screens the 2400-pixel one.
+    img.srcset = `img/sm/${print.id}.jpg 1100w, img/full/${print.id}.jpg 2400w`;
+    img.sizes = "(max-width: 700px) 100vw, min(1160px, 90vw)";
+  }
   img.alt = print.title;
   img.decoding = "async";
   if (!large) img.loading = "lazy";
+  if (large) img.setAttribute("fetchpriority", "high");
   el.appendChild(img);
 }
+function card(p, showPrice) {
+  const a = document.createElement("a");
+  a.href = "#print-" + p.id;
+  a.style.flex = `${ratio(p)} 1 0`;
+  const ph = document.createElement("div");
+  ph.className = "photo";
+  paint(ph, p);
+  a.appendChild(ph);
+  const cap = document.createElement("div");
+  cap.innerHTML = `<h3></h3><p class="cap-desc"></p>${showPrice ? `<p>From ${money(fromPrice(p))}</p>` : ""}`;
+  cap.querySelector("h3").textContent = p.title;
+  cap.querySelector(".cap-desc").textContent = p.desc;
+  a.appendChild(cap);
+  return a;
+}
+function rowOf(ids, showPrice) {
+  const r = document.createElement("div");
+  r.className = "row" + (ids.length === 1 ? " solo" : "");
+  ids.forEach(id => r.appendChild(card(byId(id), showPrice)));
+  return r;
+}
 
-// ---- Prints, three per view ----
-let page = 0;
-const PER = 3;
-const pages = Math.ceil(PRINTS.length / PER);
-// On phones every print shows in one long scroll; larger screens page three at a time.
-const phone = window.matchMedia("(max-width: 640px)");
-phone.addEventListener("change", () => renderTrio());
-function renderTrio() {
-  const wrap = $("#trio");
+// ---- Selected works ----
+function renderSelected() {
+  const wrap = $("#selRows");
   wrap.innerHTML = "";
-  (phone.matches ? PRINTS : PRINTS.slice(page * PER, page * PER + PER)).forEach(p => {
-    const a = document.createElement("a");
-    a.href = "#print-" + p.id;
-    a.style.flex = `${ratio(p)} 1 0`;
-    const ph = document.createElement("div");
-    ph.className = "photo";
-    paint(ph, p);
-    const from = Math.min(...sizesFor(p).map(s => PRICES.paper[s.id]));
-    a.append(ph);
-    const cap = document.createElement("div");
-    cap.innerHTML = `<h3></h3>${p.desc !== "Description to come." ? '<p class="cap-desc"></p>' : ""}<p>From ${money(from)}</p>`;
-    cap.querySelector("h3").textContent = p.title;
-    if (cap.querySelector(".cap-desc")) cap.querySelector(".cap-desc").textContent = p.desc;
-    a.appendChild(cap);
-    wrap.appendChild(a);
+  SELECTED.forEach(ids => wrap.appendChild(rowOf(ids, false)));
+}
+
+// ---- Prints by collection, three to a row, one scroll ----
+let filter = "all";
+function renderPrints() {
+  $("#chips").innerHTML = [{ id: "all", name: "All" }, ...COLLS].map(c =>
+    `<button type="button" data-c="${c.id}" aria-pressed="${c.id === filter}">${c.name}</button>`).join("");
+  $("#chips").querySelectorAll("button").forEach(b => b.onclick = () => { filter = b.dataset.c; renderPrints(); });
+  const wrap = $("#colls");
+  wrap.innerHTML = "";
+  COLLS.filter(c => filter === "all" || c.id === filter).forEach(c => {
+    const sec = document.createElement("section");
+    sec.className = "coll";
+    sec.innerHTML = `<div class="coll-head"><h2></h2><p></p></div>`;
+    sec.querySelector("h2").textContent = c.name;
+    sec.querySelector("p").textContent = c.line;
+    for (let i = 0; i < c.ids.length; i += 3) sec.appendChild(rowOf(c.ids.slice(i, i + 3), true));
+    wrap.appendChild(sec);
   });
-  document.querySelectorAll(".page-label").forEach(el => el.textContent = `${page + 1} of ${pages}`);
-  document.querySelectorAll(".prev-page").forEach(b => b.disabled = page === 0);
-  document.querySelectorAll(".next-page").forEach(b => b.disabled = page === pages - 1);
 }
-function turnPage(step, fromBottom) {
-  const next = page + step;
-  if (next < 0 || next > pages - 1) return;
-  page = next; renderTrio();
-  // From the bottom pager, return to the top of the prints so the new page starts in view
-  if (fromBottom) $("#view-prints").scrollIntoView({ block: "start" });
-}
-document.querySelectorAll(".prev-page").forEach(b => b.onclick = () => turnPage(-1, !!b.closest(".pager-bottom")));
-document.querySelectorAll(".next-page").forEach(b => b.onclick = () => turnPage(1, !!b.closest(".pager-bottom")));
-// Touch screens wider than a phone (iPads): swipe the prints left or right to turn the page.
-let sx = null, sy = 0;
-$("#trio").addEventListener("touchstart", e => {
-  if (phone.matches || e.touches.length !== 1) { sx = null; return; }
-  sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-}, { passive: true });
-$("#trio").addEventListener("touchend", e => {
-  if (sx === null) return;
-  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-  sx = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) turnPage(dx < 0 ? 1 : -1);
-});
+const listOrder = () => COLLS.flatMap(c => c.ids);
 
 // ---- Print detail ----
-let current = null;
-let choice = { material: "canvas", size: "16x24" };
-
+let current = null, choice = { material: "canvas", size: "16x24" }, cameFrom = "prints";
 function buildOptions() {
+  const pick = pickFor(current);
   $("#materialOpts").innerHTML = MATERIALS.map(m => `
     <div class="opt">
       <input type="radio" name="material" id="mat-${m.id}" value="${m.id}" ${m.id === choice.material ? "checked" : ""}>
-      <label for="mat-${m.id}">${m.label}</label>
+      <label for="mat-${m.id}">${m.label}${m.id === pick.material ? "<em>Recommended</em>" : ""}</label>
     </div>`).join("");
   renderSizes();
   document.querySelectorAll('input[name="material"]').forEach(r =>
     r.addEventListener("change", e => { choice.material = e.target.value; renderSizes(); updatePrice(); }));
 }
 function renderSizes() {
+  const pick = pickFor(current);
   $("#sizeOpts").innerHTML = sizesFor(current).map(s => `
     <div class="opt">
       <input type="radio" name="size" id="size-${s.id}" value="${s.id}" ${s.id === choice.size ? "checked" : ""}>
-      <label for="size-${s.id}">${s.label}<small>${money(PRICES[choice.material][s.id])}</small></label>
+      <label for="size-${s.id}">${s.label}<small>${money(PRICES[choice.material][s.id])}</small>${s.id === pick.size ? "<em>Recommended</em>" : ""}</label>
     </div>`).join("");
   document.querySelectorAll('input[name="size"]').forEach(r =>
     r.addEventListener("change", e => { choice.size = e.target.value; updatePrice(); }));
 }
 function updatePrice() {
   const mat = MATERIALS.find(m => m.id === choice.material);
+  const size = ALL_SIZES.find(s => s.id === choice.size);
   $("#matNote").textContent = mat.note;
-  $("#price").innerHTML = `${money(PRICES[choice.material][choice.size])}<small>${mat.label}, ${ALL_SIZES.find(s => s.id === choice.size).label} in</small>`;
+  $("#price").innerHTML = `${money(PRICES[choice.material][choice.size])}<small>${mat.label}, ${size.label} in</small>`;
+  $("#barPrice").innerHTML = `${money(PRICES[choice.material][choice.size])}<small>${mat.label}, ${size.label} in</small>`;
+  $("#shipNote").textContent = `Open edition, printed to order. ${choice.material === "paper" ? "Ships flat, ready for your frame." : "Arrives ready to hang."} Free shipping in the US. Allow 7 to 10 business days.`;
   $("#addedMsg").textContent = "";
+  drawScale();
 }
-// Room scenes, true to scale; files are img/rooms/<id>-1.jpg and -2.jpg. Value = size shown.
+// New: the print drawn to scale above an 84-inch sofa (units are inches)
+function drawScale() {
+  const s = ALL_SIZES.find(x => x.id === choice.size);
+  const [a, b] = s.id.split("x").map(Number);
+  const pw = current.orient === "landscape" ? b : a, ph = current.orient === "landscape" ? a : b;
+  const sofaTop = 47, gap = 9, floor = 80;
+  const top = sofaTop - gap - ph, y0 = Math.min(0, top - 4), H = floor + 2 - y0;
+  const x = (120 - pw) / 2;
+  $("#scaleSvg").setAttribute("viewBox", `0 ${y0} 120 ${H}`);
+  $("#scaleSvg").innerHTML = `
+    <rect x="0" y="${y0}" width="120" height="${floor - y0}" fill="#f6f6f5"/>
+    <line x1="0" y1="${floor}" x2="120" y2="${floor}" stroke="#c9cacc" stroke-width=".4"/>
+    <rect x="${x}" y="${top}" width="${pw}" height="${ph}" fill="#2f4a5a"/>
+    <g fill="#d5d6d8">
+      <rect x="18" y="${sofaTop}" width="84" height="16" rx="3"/>
+      <rect x="14" y="${sofaTop + 8}" width="10" height="22" rx="3"/>
+      <rect x="96" y="${sofaTop + 8}" width="10" height="22" rx="3"/>
+      <rect x="20" y="${sofaTop + 14}" width="80" height="13" rx="2"/>
+      <rect x="22" y="${floor - 3}" width="2" height="3"/><rect x="96" y="${floor - 3}" width="2" height="3"/>
+    </g>`;
+  $("#scaleNote").textContent = `${s.label} in, shown above an 84-inch sofa.`;
+}
 const ROOMS = { p17: "30 × 45", p57: "30 × 45", p58: "30 × 45", p59: "30 × 45", p48: "30 × 45", p22: "30 × 45", p46: "20 × 30" };
 function showRooms() {
   const size = ROOMS[current.id];
@@ -569,36 +614,58 @@ function showRooms() {
   const row = $("#roomsRow");
   row.innerHTML = "";
   set.forEach((it, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", "View room scene " + (i + 1));
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "View room scene " + (i + 1));
     const im = document.createElement("img");
     im.src = it.src; im.alt = it.alt; im.loading = "lazy";
-    b.appendChild(im);
-    b.onclick = () => openViewer(set, i, "rooms");
-    row.appendChild(b);
+    btn.appendChild(im);
+    btn.onclick = () => openViewer(set, i, "rooms");
+    row.appendChild(btn);
   });
 }
 function showPrint(id) {
-  current = PRINTS.find(p => p.id === id) || PRINTS[0];
+  current = byId(id) || PRINTS[0];
   $("#detail").classList.toggle("landscape", current.orient === "landscape");
   $("#detail").classList.toggle("portrait-img", current.orient === "portrait");
-  const fits = sizesFor(current);
-  if (!fits.some(s => s.id === choice.size)) choice.size = fits[Math.min(1, fits.length - 1)].id;
+  choice = { ...pickFor(current) };
   paint($("#detailPhoto"), current, true);
+  $("#detailPhoto").id = "detailPhoto";
   $("#detailTitle").textContent = current.title;
-  $("#detailDesc").textContent = current.desc + (current.place ? " " + current.place + "." : "");
+  $("#detailFrom").textContent = `From ${money(fromPrice(current))} · Paper, canvas or metal`;
+  $("#detailDesc").textContent = current.desc;
+  $("#backLink").href = "#" + cameFrom;
+  $("#backLink").textContent = cameFrom === "selected" ? "Back to selected works" : "Back to prints";
+  const pick = pickFor(current);
+  $("#pickNote").textContent = `BC recommends: ${MATERIALS.find(m => m.id === pick.material).label}, ${ALL_SIZES.find(s => s.id === pick.size).label} in.`;
+  $("#askLink").href = `mailto:bc@cotton.gallery?subject=${encodeURIComponent("Question about " + current.title)}`;
   showRooms();
   buildOptions();
   updatePrice();
 }
 
+// Share: opens the phone's share sheet; on computers, copies the link.
+$("#shareBtn").onclick = async () => {
+  const url = "https://cotton.gallery/#print-" + current.id;
+  try { if (navigator.share) { await navigator.share({ title: current.title + " · Bruce Cotton", url }); return; } } catch (e) {}
+  try { await navigator.clipboard.writeText(url); $("#addedMsg").textContent = "Link copied."; }
+  catch (e) { $("#addedMsg").textContent = url; }
+};
+
+// New: on phones, keep the price and Add to cart in reach while scrolling
+const barIO = new IntersectionObserver(([e]) => {
+  const on = !e.isIntersecting && $("#view-print").classList.contains("active");
+  $("#buyBar").classList.toggle("on", on);
+  $("#buyBar").setAttribute("aria-hidden", on ? "false" : "true");
+});
+barIO.observe($("#buyBox"));
+$("#barAdd").onclick = () => $("#addBtn").click();
+
 // ---- Cart ----
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("bc-cart") || "[]"); } catch (e) { cart = []; }
-cart = cart.filter(l => PRINTS.some(p => p.id === l.id) && PRICES[l.material] && PRICES[l.material][l.size]);
+cart = cart.filter(l => byId(l.id) && PRICES[l.material] && PRICES[l.material][l.size]);
 function saveCart() { try { localStorage.setItem("bc-cart", JSON.stringify(cart)); } catch (e) {} }
-
 $("#addBtn").onclick = () => {
   const key = `${current.id}|${choice.material}|${choice.size}`;
   const found = cart.find(l => l.key === key);
@@ -608,17 +675,13 @@ $("#addBtn").onclick = () => {
   $("#addedMsg").textContent = "Added to your cart.";
 };
 function renderCart() {
-  const count = cart.reduce((a, l) => a + l.qty, 0);
-  $("#cartCount").textContent = count;
+  $("#cartCount").textContent = cart.reduce((a, l) => a + l.qty, 0);
   const lines = $("#lines");
-  if (!cart.length) {
-    lines.innerHTML = '<p class="empty">Your cart is empty.</p>';
-  } else {
+  if (!cart.length) lines.innerHTML = '<p class="empty">Your cart is empty.</p>';
+  else {
     lines.innerHTML = "";
     cart.forEach((l, i) => {
-      const p = PRINTS.find(x => x.id === l.id);
-      const mat = MATERIALS.find(m => m.id === l.material).label;
-      const size = ALL_SIZES.find(s => s.id === l.size).label;
+      const p = byId(l.id);
       const row = document.createElement("div");
       row.className = "line";
       const thumb = document.createElement("div"); thumb.className = "thumb";
@@ -627,9 +690,10 @@ function renderCart() {
       thumb.appendChild(ph);
       row.appendChild(thumb);
       row.insertAdjacentHTML("beforeend", `
-        <div><h4>${p.title}</h4><p>${mat}, ${size} in${l.qty > 1 ? " · Qty " + l.qty : ""}</p>
+        <div><h4></h4><p>${MATERIALS.find(m => m.id === l.material).label}, ${ALL_SIZES.find(s => s.id === l.size).label} in${l.qty > 1 ? " · Qty " + l.qty : ""}</p>
         <button class="rm" type="button" data-i="${i}">Remove</button></div>
         <div class="amt">${money(PRICES[l.material][l.size] * l.qty)}</div>`);
+      row.querySelector("h4").textContent = p.title;
       lines.appendChild(row);
     });
     lines.querySelectorAll(".rm").forEach(b => b.onclick = () => { cart.splice(+b.dataset.i, 1); saveCart(); renderCart(); });
@@ -637,8 +701,9 @@ function renderCart() {
   $("#subtotal").textContent = money(cart.reduce((a, l) => a + PRICES[l.material][l.size] * l.qty, 0));
   $("#demoNote").textContent = "";
 }
-function openCart() { document.body.classList.add("cart-open"); $("#drawer").setAttribute("aria-hidden", "false"); }
-function closeCart() { document.body.classList.remove("cart-open"); $("#drawer").setAttribute("aria-hidden", "true"); }
+// New: the closed cart is skipped by the keyboard (inert)
+function openCart() { document.body.classList.add("cart-open"); $("#drawer").setAttribute("aria-hidden", "false"); $("#drawer").inert = false; $("#closeCart").focus(); }
+function closeCart() { document.body.classList.remove("cart-open"); $("#drawer").setAttribute("aria-hidden", "true"); $("#drawer").inert = true; }
 $("#cartBtn").onclick = openCart;
 $("#closeCart").onclick = closeCart;
 $("#scrim").onclick = closeCart;
@@ -662,92 +727,76 @@ $("#checkoutBtn").onclick = async () => {
   btn.disabled = false;
 };
 
-// ---- Full-screen viewer (swipe, arrow keys) ----
-const V = { set: [], i: 0, kind: "", pushed: false };
+// ---- Full-screen viewer ----
+const V = { set: [], i: 0, kind: "" };
 function vShow() {
   const it = V.set[V.i];
   $("#vImg").src = it.src; $("#vImg").alt = it.alt;
   $("#vCap").textContent = it.title || "";
-  [1, -1].forEach(d => { const n = V.set[(V.i + d + V.set.length) % V.set.length]; if (n) new Image().src = n.src; });
 }
-function openViewer(set, i, kind) {
-  Object.assign(V, { set, i, kind });
-  vShow();
-  $("#viewer").hidden = false;
-  document.body.style.overflow = "hidden";
-  try { history.pushState({ viewer: true }, ""); V.pushed = true; } catch (e) { V.pushed = false; }
-}
-function finishClose() {
-  if ($("#viewer").hidden) return;
-  $("#viewer").hidden = true;
-  document.body.style.overflow = "";
+function openViewer(set, i, kind) { Object.assign(V, { set, i, kind }); vShow(); $("#viewer").hidden = false; document.body.style.overflow = "hidden"; }
+function closeViewer() {
+  $("#viewer").hidden = true; document.body.style.overflow = "";
   const it = V.set[V.i];
-  // Land on the print you stopped at, ready to buy.
-  if (V.kind === "prints" && location.hash !== "#print-" + it.id) location.replace("#print-" + it.id);
+  if (V.kind === "prints" && location.hash !== "#print-" + it.id) location.hash = "print-" + it.id;
 }
-function closeViewer() { if (V.pushed) { V.pushed = false; history.back(); } else finishClose(); }
-window.addEventListener("popstate", () => { V.pushed = false; finishClose(); });
 function vStep(d) { V.i = (V.i + d + V.set.length) % V.set.length; vShow(); }
 $("#vPrev").onclick = () => vStep(-1);
 $("#vNext").onclick = () => vStep(1);
 $("#vClose").onclick = closeViewer;
 document.addEventListener("keydown", e => {
   if ($("#viewer").hidden) return;
-  if (e.key === "ArrowRight") vStep(1);
-  else if (e.key === "ArrowLeft") vStep(-1);
-  else if (e.key === "Escape") closeViewer();
+  if (e.key === "ArrowRight") vStep(1); else if (e.key === "ArrowLeft") vStep(-1); else if (e.key === "Escape") closeViewer();
 });
 let tx = null, ty = 0;
-$("#viewer").addEventListener("touchstart", e => {
-  if (e.touches.length !== 1) { tx = null; return; }  // leave pinch-zoom alone
-  tx = e.touches[0].clientX; ty = e.touches[0].clientY;
-}, { passive: true });
+$("#viewer").addEventListener("touchstart", e => { if (e.touches.length !== 1) { tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 $("#viewer").addEventListener("touchend", e => {
   if (tx === null) return;
-  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-  tx = null;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) vStep(dx < 0 ? 1 : -1);
 });
 $("#detailPhoto").addEventListener("click", () => {
-  const set = PRINTS.map(p => ({ id: p.id, src: `img/full/${p.id}.jpg`, alt: p.title, title: p.title }));
-  openViewer(set, Math.max(0, PRINTS.findIndex(p => p.id === current.id)), "prints");
+  const order = (cameFrom === "selected" ? SELECTED.flat() : listOrder()).map(byId);
+  const set = order.map(p => ({ id: p.id, src: `img/full/${p.id}.jpg`, alt: p.title, title: p.title }));
+  openViewer(set, Math.max(0, order.findIndex(p => p.id === current.id)), "prints");
 });
-const pImgs = [...document.querySelectorAll(".pgrid img")]
-  .sort((a, b) => a.src.localeCompare(b.src));  // pt01..pt08, the page's intended order
-pImgs.forEach(img => img.addEventListener("click", () => {
-  const set = pImgs.map(x => ({ src: x.src.replace("-sm.jpg", "-full.jpg"), alt: x.alt, title: "" }));
-  openViewer(set, pImgs.indexOf(img), "portraits");
-}));
+$("#detailPhoto").style.cursor = "zoom-in";
+const pImgs = [...document.querySelectorAll(".pgrid img")].sort((a, b) => a.src.localeCompare(b.src));
+pImgs.forEach(img => img.addEventListener("click", () => openViewer(pImgs.map(x => ({ src: x.src.replace("-sm.jpg", "-full.jpg"), alt: x.alt, title: "" })), pImgs.indexOf(img), "portraits")));
+
+// ---- Home ----
+let hero = HERO[Math.floor(Math.random() * HERO.length)];
+function renderHome() {
+  const p = byId(hero);
+  document.querySelector(".home").style.setProperty("--r", ratio(p));
+  $("#homeLink").href = "#print-" + p.id;
+  $("#homeLink").setAttribute("aria-label", p.title + ", view print");
+  paint($("#homePhoto"), p, true);
+  $("#homeTitle").textContent = p.title;
+  $("#homePlace").textContent = p.desc;
+}
 
 // ---- Routing ----
 function route() {
   const h = location.hash.replace("#", "") || "home";
-  if ($("#view-prints").classList.contains("active")) printsY = window.scrollY;
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  let nav = h;
+  let nav = h, label = "";
   if (h.startsWith("print-")) {
     showPrint(h.slice(6));
     $("#view-print").classList.add("active");
-    nav = "prints";
+    nav = cameFrom; label = current.title;
   } else if (h === "thanks") {
     cart = []; saveCart(); renderCart(); closeCart();
-    $("#view-thanks").classList.add("active"); nav = "";
-  } else if (["home", "prints", "portraits", "about"].includes(h)) {
+    $("#view-thanks").classList.add("active"); nav = ""; label = "Thank you";
+  } else if (["home", "selected", "prints", "portraits", "about"].includes(h)) {
     $("#view-" + h).classList.add("active");
-  } else {
-    $("#view-home").classList.add("active"); nav = "home";
-  }
-  document.querySelectorAll("nav a").forEach(a => {
-    if (a.dataset.nav === nav) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  });
-  // Back from a print on a phone: return to the same spot in the long list
-  window.scrollTo(0, h === "prints" && phone.matches && lastHash.startsWith("print-") ? printsY : 0);
-  lastHash = h;
-  // Name each view, for the browser tab and for StatCounter's visitor paths.
-  const names = { prints: "Prints", portraits: "Portraits", about: "About", thanks: "Thank you" };
-  const label = h.startsWith("print-") ? current.title : names[h];
-  document.title = (label ? label + " · " : "") + "Bruce Cotton Prints";
+    if (h === "selected" || h === "prints") cameFrom = h;
+    label = { selected: "Selected works", prints: "Prints", portraits: "Portraits", about: "About" }[h] || "";
+  } else { $("#view-home").classList.add("active"); nav = "home"; }
+  document.querySelectorAll("nav a").forEach(a => a.dataset.nav === nav ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (!h.startsWith("print-")) $("#buyBar").classList.remove("on");
+  window.scrollTo(0, 0);
+  document.title = (label ? label + " · " : "") + "Bruce Cotton · Fine Art Photography";
   // StatCounter counts the first page load itself; record each later view.
   if (routed && window._statcounter && typeof window._statcounter.record_pageview === "function") {
     try { window._statcounter.record_pageview(); } catch (e) {}
@@ -755,22 +804,13 @@ function route() {
   routed = true;
 }
 let routed = false;
-let printsY = 0, lastHash = "";
 window.addEventListener("hashchange", route);
-
-function renderHome() {
-  const p = PRINTS.find(x => x.id === FEATURED);
-  $("#homeWrap").classList.toggle("portrait", p.orient === "portrait");
-  $("#homeLink").href = "#print-" + p.id;
-  $("#homeLink").setAttribute("aria-label", p.title + ", view print");
-  paint($("#homePhoto"), p, true);
-  $("#homeTitle").textContent = p.title;
-  $("#homePlace").textContent = p.desc !== "Description to come." ? p.desc : "";
-}
 renderHome();
-renderTrio();
+renderSelected();
+renderPrints();
 renderCart();
 route();
+}
 </script>
 <!-- Statcounter: visitor statistics for cotton.gallery -->
 <script type="text/javascript">
