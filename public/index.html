@@ -212,7 +212,7 @@ main { padding: clamp(32px, 5vw, 64px) clamp(20px, 6vw, 88px) 96px; }
           </div>
           <div class="scale">
             <p class="rooms-label">Size on a wall</p>
-            <svg id="scaleSvg" role="img" aria-label="The print drawn to scale above an 84-inch sofa"></svg>
+            <svg id="scaleSvg" role="img" aria-label="The print drawn to scale"></svg>
             <p id="scaleNote"></p>
           </div>
         </div>
@@ -582,27 +582,39 @@ function updatePrice() {
   $("#addedMsg").textContent = "";
   drawScale();
 }
-// New: the print drawn to scale above an 84-inch sofa (units are inches)
+// The print drawn to scale (units are inches). Prints offered at 30 x 45 are shown
+// above an 84-inch sofa; smaller-format prints above a 32-inch armchair, as they would hang
+// on a hallway, kitchen or bath wall.
 function drawScale() {
   const s = ALL_SIZES.find(x => x.id === choice.size);
   const [a, b] = s.id.split("x").map(Number);
   const pw = current.orient === "landscape" ? b : a, ph = current.orient === "landscape" ? a : b;
-  const sofaTop = 47, gap = 9, floor = 80;
-  const top = sofaTop - gap - ph, y0 = Math.min(0, top - 4), H = floor + 2 - y0;
+  const big = sizesFor(current).some(x => x.id === "30x45");
+  const floor = 80, gap = big ? 9 : 10;
+  const topOf = big ? 47 : 46;            // sofa back 33 in high, armchair back 34 in high
+  const top = topOf - gap - ph, y0 = Math.min(0, top - 4), H = floor + 2 - y0;
   const x = (120 - pw) / 2;
+  const sofa = `
+      <rect x="18" y="47" width="84" height="16" rx="3"/>
+      <rect x="14" y="55" width="10" height="22" rx="3"/>
+      <rect x="96" y="55" width="10" height="22" rx="3"/>
+      <rect x="20" y="61" width="80" height="13" rx="2"/>
+      <rect x="22" y="77" width="2" height="3"/><rect x="96" y="77" width="2" height="3"/>`;
+  const chair = `
+      <rect x="47" y="46" width="26" height="18" rx="3"/>
+      <rect x="43" y="57" width="7" height="17" rx="2.5"/>
+      <rect x="70" y="57" width="7" height="17" rx="2.5"/>
+      <rect x="47" y="62" width="26" height="11" rx="2"/>
+      <rect x="46" y="74" width="2" height="6"/><rect x="72" y="74" width="2" height="6"/>`;
   $("#scaleSvg").setAttribute("viewBox", `0 ${y0} 120 ${H}`);
+  $("#scaleSvg").setAttribute("aria-label", `The print drawn to scale above ${big ? "an 84-inch sofa" : "a 32-inch armchair"}`);
   $("#scaleSvg").innerHTML = `
     <rect x="0" y="${y0}" width="120" height="${floor - y0}" fill="#f6f6f5"/>
     <line x1="0" y1="${floor}" x2="120" y2="${floor}" stroke="#c9cacc" stroke-width=".4"/>
     <rect x="${x}" y="${top}" width="${pw}" height="${ph}" fill="#2f4a5a"/>
-    <g fill="#d5d6d8">
-      <rect x="18" y="${sofaTop}" width="84" height="16" rx="3"/>
-      <rect x="14" y="${sofaTop + 8}" width="10" height="22" rx="3"/>
-      <rect x="96" y="${sofaTop + 8}" width="10" height="22" rx="3"/>
-      <rect x="20" y="${sofaTop + 14}" width="80" height="13" rx="2"/>
-      <rect x="22" y="${floor - 3}" width="2" height="3"/><rect x="96" y="${floor - 3}" width="2" height="3"/>
+    <g fill="#d5d6d8">${big ? sofa : chair}
     </g>`;
-  $("#scaleNote").textContent = `${s.label} in, shown above an 84-inch sofa.`;
+  $("#scaleNote").textContent = `${s.label} in, shown above ${big ? "an 84-inch sofa" : "a 32-inch armchair"}.`;
 }
 const ROOMS = { p17: "30 × 45", p57: "30 × 45", p58: "30 × 45", p59: "30 × 45", p48: "30 × 45", p22: "30 × 45", p46: "20 × 30" };
 function showRooms() {
