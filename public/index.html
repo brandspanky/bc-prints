@@ -472,8 +472,54 @@ function sizesFor(p) {
   if (fits.length > 2) offer.push(fits[fits.length - 1]);
   return offer.slice(0, p.maxSizes || 3);
 }
-// ---- New: Bruce's pick. Rule for now: the largest size, metal if 36 inches or more, else canvas. Override per print in PICKS. ----
-const PICKS = {};
+// ---- BC recommends: Bruce's pick per print (material and size), preselected on the print page. ----
+const PICKS = {
+  p57: { material: "metal", size: "30x45" },
+  p58: { material: "metal", size: "30x45" },
+  p59: { material: "metal", size: "30x45" },
+  p56: { material: "canvas", size: "16x24" },
+  p17: { material: "canvas", size: "30x45" },
+  p53: { material: "metal", size: "16x24" },
+  p54: { material: "metal", size: "16x24" },
+  p44: { material: "metal", size: "16x24" },
+  p52: { material: "paper", size: "16x24" },
+  p18: { material: "canvas", size: "24x36" },
+  p43: { material: "paper", size: "12x18" },
+  p42: { material: "paper", size: "12x18" },
+  p12: { material: "paper", size: "16x24" },
+  p15: { material: "paper", size: "16x24" },
+  p46: { material: "paper", size: "16x24" },
+  p39: { material: "paper", size: "16x24" },
+  p24: { material: "paper", size: "16x24" },
+  p41: { material: "paper", size: "12x18" },
+  p34: { material: "canvas", size: "16x24" },
+  p28: { material: "metal", size: "30x45" },
+  p51: { material: "paper", size: "30x45" },
+  p29: { material: "paper", size: "16x24" },
+  p50: { material: "paper", size: "16x24" },
+  p30: { material: "paper", size: "16x24" },
+  p47: { material: "paper", size: "16x24" },
+  p40: { material: "canvas", size: "16x24" },
+  p49: { material: "canvas", size: "16x24" },
+  p26: { material: "canvas", size: "16x24" },
+  p37: { material: "canvas", size: "16x24" },
+  p55: { material: "canvas", size: "16x24" },
+  p48: { material: "metal", size: "16x24" },
+  p22: { material: "metal", size: "16x24" },
+  p23: { material: "metal", size: "16x24" },
+  p21: { material: "metal", size: "16x24" },
+  p04: { material: "canvas", size: "30x45" },
+  p05: { material: "canvas", size: "16x24" },
+  p16: { material: "canvas", size: "16x24" },
+  p01: { material: "metal", size: "16x24" },
+  p03: { material: "metal", size: "16x24" },
+  p35: { material: "metal", size: "16x24" },
+  p09: { material: "paper", size: "16x24" },
+  p45: { material: "paper", size: "16x24" },
+  p19: { material: "paper", size: "16x24" },
+  p07: { material: "paper", size: "18x24" },
+  p02: { material: "paper", size: "18x24" }
+};
 function pickFor(p) {
   if (PICKS[p.id]) return PICKS[p.id];
   const big = sizesFor(p).slice(-1)[0];
@@ -582,14 +628,14 @@ function updatePrice() {
   $("#addedMsg").textContent = "";
   drawScale();
 }
-// The print drawn to scale (units are inches). Prints offered at 30 x 45 are shown
-// above an 84-inch sofa; smaller-format prints above a 32-inch armchair, as they would hang
-// on a hallway, kitchen or bath wall.
+// The print itself, drawn to scale (units are inches). At 30 x 45 it is shown above an
+// 84-inch sofa; at any smaller size above a 32-inch armchair, as it would hang on a
+// hallway, kitchen or bath wall.
 function drawScale() {
   const s = ALL_SIZES.find(x => x.id === choice.size);
   const [a, b] = s.id.split("x").map(Number);
   const pw = current.orient === "landscape" ? b : a, ph = current.orient === "landscape" ? a : b;
-  const big = sizesFor(current).some(x => x.id === "30x45");
+  const big = s.id === "30x45";            // the chosen size decides: 30 x 45 over a sofa, smaller over an armchair
   const floor = 80, gap = big ? 9 : 10;
   const topOf = big ? 47 : 46;            // sofa back 33 in high, armchair back 34 in high
   const top = topOf - gap - ph, y0 = Math.min(0, top - 4), H = floor + 2 - y0;
@@ -611,7 +657,8 @@ function drawScale() {
   $("#scaleSvg").innerHTML = `
     <rect x="0" y="${y0}" width="120" height="${floor - y0}" fill="#f6f6f5"/>
     <line x1="0" y1="${floor}" x2="120" y2="${floor}" stroke="#c9cacc" stroke-width=".4"/>
-    <rect x="${x}" y="${top}" width="${pw}" height="${ph}" fill="#2f4a5a"/>
+    <image href="img/sm/${current.id}.jpg" x="${x}" y="${top}" width="${pw}" height="${ph}" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="${x}" y="${top}" width="${pw}" height="${ph}" fill="none" stroke="#1c1d1f" stroke-width=".35"/>
     <g fill="#d5d6d8">${big ? sofa : chair}
     </g>`;
   $("#scaleNote").textContent = `${s.label} in, shown above ${big ? "an 84-inch sofa" : "a 32-inch armchair"}.`;
