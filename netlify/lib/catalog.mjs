@@ -35,7 +35,6 @@ export const PRINTS = {"p17":{"title":"Tideline","master":"L1012601-Edit.tif","s
  "p01":{"title":"Morcote at Night","master":"_SIV7877-Edit-Edit.jpg","sizes":["12x18","16x24","30x45"]},
  "p09":{"title":"Zermatt Blanket","master":"L1060307-Enhanced-NR-Edit-Edit-Edit.jpg","sizes":["12x18","16x24","24x36"]},
  "p03":{"title":"Red Line","master":"BSC05391-Enhanced-NR-Edit-2.tif","sizes":["12x18","16x24","30x45"]},
- "p02":{"title":"Lavaux","master":"DJI_0078-Enhanced-NR-Edit-3.tif","sizes":["18x24"]},
  "p07":{"title":"Switchback","master":"DJI_0297.jpg","sizes":["18x24"]},
  "p04":{"title":"Reveal","master":"L1020183-Edit-Edit-Edit.jpg","sizes":["12x18","16x24","30x45"]},
  "p05":{"title":"Wake","master":"L1020663-2.jpg","sizes":["12x18","16x24","30x45"]},
@@ -43,7 +42,8 @@ export const PRINTS = {"p17":{"title":"Tideline","master":"L1012601-Edit.tif","s
  "p56":{"title":"Threadlight","master":"DSC_0745-Edit-Edit.jpg","sizes":["12x18","16x24","30x45"]},
  "p57":{"title":"Warp","master":"Silk_Loom_Abstract_30x45_200ppi.jpg","sizes":["12x18","16x24","30x45"]},
  "p58":{"title":"Shuttle","master":"Shuttle1_45x30_300ppi.jpg","sizes":["12x18","16x24","30x45"]},
- "p59":{"title":"Weft","master":"Silk_Loom_45inch.jpg","sizes":["12x18","16x24","30x45"]}};
+ "p59":{"title":"Weft","master":"Silk_Loom_45inch.jpg","sizes":["12x18","16x24","30x45"]},
+ "p60":{"title":"Alba","master":"BSC05059-Edit-3-2.jpg","sizes":["12x18","16x24","30x45"]}};
 export const PRICES = {"paper":{"12x18":95,"16x24":245,"20x30":325,"24x36":475,"30x45":595,"18x24":245},"canvas":{"12x18":325,"16x24":395,"20x30":495,"24x36":725,"30x45":950,"18x24":450},"metal":{"12x18":295,"16x24":425,"20x30":595,"24x36":850,"30x45":1195,"18x24":475}};
 export const MATERIALS = {"paper":"Paper","canvas":"Canvas","metal":"Metal"};
 export const SIZE_LABELS = {"12x18":"12 × 18","16x24":"16 × 24","20x30":"20 × 30","24x36":"24 × 36","30x45":"30 × 45","18x24":"18 × 24"};
