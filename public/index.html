@@ -416,7 +416,7 @@ const RAW = [
   { id: "p01", title: "Morcote at Night", desc: "Night shot of the waterfront, Morcote, Switzerland.", w: 2400, h: 1600, px: 7795 },
   { id: "p09", title: "Zermatt Blanket", desc: "View of the peaceful, snow-covered pedestrian village of Zermatt, Switzerland.", w: 2400, h: 1626, px: 6200 },
   { id: "p03", title: "Red Line", desc: "A less-known alternative to the Bernina Express, Switzerland.", w: 2400, h: 1600, px: 9300 },
-  { id: "p02", title: "Lavaux", desc: "Drone shot of the vineyards along the shore of Lake Geneva, western Switzerland.", w: 2400, h: 1800, px: 3938 },
+  { id: "p60", title: "Alba", desc: "Sunrise over Lake Lecco, Italy.", w: 2400, h: 1600, px: 9742 },
   { id: "p07", title: "Switchback", desc: "Drone shot of the snow-covered road just outside Gstaad, Switzerland.", w: 2400, h: 1797, px: 5272 },
   { id: "p04", title: "Reveal", desc: "One of the most beautiful spots in Europe: looking across Lake Lugano toward Italy, near Morcote, Switzerland.", w: 2400, h: 1602, px: 8368 },
   { id: "p05", title: "Wake", desc: "Lake Lugano morning, Switzerland.", w: 2400, h: 1601, px: 8277 },
@@ -432,7 +432,7 @@ const COLLS = [
   { id: "coast", name: "Coast", line: "Water, light and the Carolina shore.", ids: ["p17","p53","p54","p52","p18","p43","p42","p44"] },
   { id: "quiet", name: "Quiet", line: "Stillness, space and small moments.", ids: ["p41","p12","p15","p46","p39","p24","p34"] },
   { id: "form", name: "Form", line: "Familiar things, seen differently.", ids: ["p28","p29","p40","p51","p48","p22","p23","p49","p21","p50","p26","p30","p37","p47","p55"] },
-  { id: "places", name: "Places", line: "Switzerland and beyond.", ids: ["p07","p04","p05","p16","p01","p09","p03","p02","p45","p19","p35"] }
+  { id: "places", name: "Places", line: "Switzerland and beyond.", ids: ["p07","p60","p04","p05","p16","p01","p09","p03","p45","p19","p35"] }
 ];
 // ---- New: selected works, laid out row by row ----
 const SELECTED = [["p57"], ["p29","p46"], ["p28","p41"], ["p51"], ["p40","p12","p07"], ["p34","p59","p17"]];
@@ -518,7 +518,7 @@ const PICKS = {
   p45: { material: "paper", size: "16x24" },
   p19: { material: "paper", size: "16x24" },
   p07: { material: "paper", size: "18x24" },
-  p02: { material: "paper", size: "18x24" }
+  p60: { material: "paper", size: "30x45" }
 };
 function pickFor(p) {
   if (PICKS[p.id]) return PICKS[p.id];
@@ -663,7 +663,7 @@ function drawScale() {
     </g>`;
   $("#scaleNote").textContent = `${s.label} in, shown above ${big ? "an 84-inch sofa" : "a 32-inch armchair"}.`;
 }
-const ROOMS = { p17: "30 × 45", p57: "30 × 45", p58: "30 × 45", p59: "30 × 45", p48: "30 × 45", p22: "30 × 45", p46: "20 × 30" };
+const ROOMS = { p17: "30 × 45", p57: "30 × 45", p58: "30 × 45", p59: "30 × 45", p48: "30 × 45", p22: "30 × 45", p46: "20 × 30", p60: "30 × 45" };
 function showRooms() {
   const size = ROOMS[current.id];
   $("#rooms").hidden = !size;
